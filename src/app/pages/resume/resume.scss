@@ -1,0 +1,284 @@
+:host {
+  display: block;
+}
+.resume-page {
+  padding-block: 35px 65px;
+  max-width: 960px;
+}
+.resume-toolbar {
+  margin-bottom: 25px;
+  font-size: 12px;
+}
+.resume-paper {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 56px 60px;
+  box-shadow: 0 12px 40px #00000004;
+}
+.resume-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 25px;
+}
+.resume-heading h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin: 13px 0 8px;
+}
+.resume-role {
+  font-size: 16px;
+  color: var(--muted);
+}
+.resume-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 11px;
+  margin-top: 17px;
+}
+.resume-contacts a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.resume-pending {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.resume-summary {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 23px;
+}
+.resume-section {
+  margin-top: 30px;
+}
+.resume-section h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 650;
+  margin-bottom: 17px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.cv-company {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cv-company h3,
+.cv-project h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.cv-company p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.cv-company > span {
+  font-size: 10px;
+  color: var(--muted);
+  padding-top: 4px;
+}
+.cv-bullets {
+  list-style: disc;
+  padding-left: 17px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-top: 15px;
+}
+.cv-bullets li + li {
+  margin-top: 7px;
+}
+.cv-skills h3 {
+  font-size: 11px;
+  font-weight: 600;
+}
+.cv-skills p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.cv-project {
+  margin-top: 18px;
+  break-inside: avoid;
+}
+.cv-project-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+.cv-project-title > span {
+  font-size: 9px;
+  color: var(--muted);
+  text-align: right;
+}
+.cv-project p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.cv-project small {
+  display: block;
+  font-size: 10px;
+  margin-top: 6px;
+  color: var(--muted);
+}
+.cv-source {
+  display: block;
+  font-size: 9px;
+  margin-top: 4px;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.resume-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 30px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.resume-end a {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .resume-page {
+    padding-top: 22px;
+  }
+  .resume-paper {
+    padding: 30px 25px;
+  }
+  .resume-heading h1 {
+    font-size: 34px;
+  }
+  .resume-role {
+    font-size: 13px;
+  }
+  .cv-company,
+  .cv-project-title {
+    flex-direction: column;
+    gap: 5px;
+    align-items: flex-start;
+  }
+  .cv-project-title > span {
+    text-align: left;
+  }
+  .resume-end {
+    flex-direction: column;
+  }
+  .resume-toolbar > .text-link {
+    font-size: 11px;
+  }
+}
+@media print {
+  .resume-page {
+    max-width: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+  }
+  .resume-toolbar {
+    display: none !important;
+  }
+  .resume-paper {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: white;
+    color: #161d16;
+    --ink: #161d16;
+    --muted: #414941;
+    --line: #cdd2c9;
+  }
+  .resume-heading {
+    padding-bottom: 12px;
+  }
+  .resume-heading h1 {
+    font-size: 25pt;
+    margin-top: 6px;
+  }
+  .resume-role {
+    font-size: 11pt;
+  }
+  .eyebrow {
+    font-size: 7pt;
+  }
+  .resume-contacts {
+    font-size: 8pt;
+    margin-top: 8px;
+  }
+  .resume-pending {
+    font-size: 7pt;
+  }
+  .resume-summary {
+    font-size: 9pt;
+    line-height: 1.6;
+    margin-top: 12px;
+  }
+  .resume-section {
+    margin-top: 16px;
+  }
+  .resume-section h2 {
+    font-size: 8pt;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+  }
+  .cv-company h3,
+  .cv-project h3 {
+    font-size: 10pt;
+  }
+  .cv-company p,
+  .cv-company > span {
+    font-size: 8pt;
+  }
+  .cv-bullets {
+    font-size: 8.5pt;
+    line-height: 1.55;
+    margin-top: 9px;
+  }
+  .cv-bullets li + li {
+    margin-top: 3px;
+  }
+  .cv-skills {
+    gap: 6px;
+  }
+  .cv-skills h3,
+  .cv-skills p {
+    font-size: 8pt;
+  }
+  .cv-project {
+    margin-top: 10px;
+  }
+  .cv-project p {
+    font-size: 8.5pt;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+  .cv-project small,
+  .cv-project-title > span {
+    font-size: 7pt;
+  }
+  .cv-source {
+    font-size: 7pt;
+  }
+  .resume-end {
+    font-size: 7pt;
+    margin-top: 18px;
+    padding-top: 10px;
+  }
+}

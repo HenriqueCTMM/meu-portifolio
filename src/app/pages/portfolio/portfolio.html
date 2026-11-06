@@ -1,0 +1,286 @@
+<div id="top"></div>
+<app-header [locale]="locale()" />
+<main id="main" tabindex="-1">
+  <section class="hero page-width" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">
+        <span class="tiny-cross" aria-hidden="true">✳</span>{{ text().hero.eyebrow }}
+      </p>
+      <h1 id="hero-title">
+        <span>{{ text().hero.lineOne }}</span
+        ><span>{{ text().hero.lineTwo }}</span
+        ><em>{{ text().hero.accent }}</em>
+      </h1>
+      <p class="hero-intro">{{ text().hero.intro }}</p>
+      <div class="hero-actions flex flex-wrap items-center gap-3">
+        <a mat-flat-button class="primary-button" [routerLink]="['/', locale()]" fragment="projects"
+          >{{ text().hero.primary }}<app-icon name="arrow-up-right"
+        /></a>
+        <a class="text-link" [routerLink]="['/', locale(), 'resume']"
+          >{{ text().hero.secondary }}<app-icon name="arrow-right"
+        /></a>
+      </div>
+      <div class="hero-note">
+        <span class="small-line"></span>{{ text().hero.since
+        }}<span class="note-separator" aria-hidden="true">/</span><app-icon name="cloud" /><span
+          >AWS & Azure</span
+        >
+      </div>
+    </div>
+    <div class="hero-visual">
+      <app-architecture [locale]="locale()" />
+      <div class="visual-caption"><span>01 — 03</span>{{ text().hero.ownership }}</div>
+    </div>
+  </section>
+
+  <div class="toolkit page-width">
+    <span class="toolkit-label">{{ text().hero.toolkit }}</span>
+    <div class="toolkit-list">
+      @for (technology of profile.technologies; track technology) {
+        <span><i aria-hidden="true"></i>{{ technology }}</span>
+      }
+    </div>
+    <span class="toolkit-end" aria-hidden="true">↙</span>
+  </div>
+
+  <section
+    id="projects"
+    class="work-section section-space page-width"
+    aria-labelledby="projects-title"
+  >
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{{ text().projects.eyebrow }}</p>
+        <h2 id="projects-title">{{ text().projects.title }}</h2>
+      </div>
+      <p class="section-intro">{{ text().projects.intro }}</p>
+    </div>
+    <div class="featured-grid">
+      @for (project of featured; track project.id; let index = $index) {
+        <article class="featured-card" [attr.data-project]="project.id">
+          <div class="project-art">
+            @if (project.preview; as preview) {
+              <app-project-preview [kind]="preview" />
+            }
+            <span class="preview-label">{{ text().projects.preview }}</span
+            ><span class="project-number" aria-hidden="true">0{{ index + 1 }}</span>
+          </div>
+          <div class="featured-content">
+            <p class="project-context">{{ project.context[locale()] }}</p>
+            <h3>{{ project.name }}</h3>
+            <p class="project-description">{{ project.description[locale()] }}</p>
+            <ul class="stack-list" aria-label="Stack">
+              @for (technology of project.stack; track technology) {
+                <li>{{ technology }}</li>
+              }
+            </ul>
+            <div class="project-bottom">
+              @if (project.source; as source) {
+                <a class="text-link" [href]="source" target="_blank" rel="noopener noreferrer"
+                  >{{ text().projects.source }}<app-icon name="arrow-up-right"
+                /></a>
+              } @else if (project.category === 'academic') {
+                <span><app-icon name="book" />{{ text().projects.academic }}</span>
+              } @else {
+                <span><app-icon name="lock" />{{ text().projects.private }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <h3 id="catalog-title">{{ text().catalog.title }}</h3>
+          <p>{{ text().catalog.intro }}</p>
+        </div>
+        <span class="catalog-count" aria-live="polite"
+          >{{ projects().length }} {{ text().catalog.count }}</span
+        >
+      </div>
+      <mat-button-toggle-group
+        class="catalog-filters"
+        [value]="filter()"
+        (change)="filter.set($event.value)"
+        [attr.aria-label]="text().catalog.filter"
+        hideSingleSelectionIndicator
+      >
+        @for (category of categories; track category) {
+          <mat-button-toggle [value]="category">{{ text().catalog[category] }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+      <div class="catalog-grid">
+        @for (project of projects(); track project.id) {
+          <article class="catalog-card" [attr.data-project]="project.id">
+            <div class="catalog-card-top">
+              <app-icon
+                [name]="
+                  project.category === 'cloud'
+                    ? 'cloud'
+                    : project.category === 'data'
+                      ? 'terminal'
+                      : project.category === 'academic'
+                        ? 'book'
+                        : 'code'
+                "
+              /><span>{{ project.context[locale()] }}</span>
+            </div>
+            <h4>{{ project.name }}</h4>
+            <p>{{ project.description[locale()] }}</p>
+            <ul class="catalog-stack" aria-label="Stack">
+              @for (technology of project.stack; track technology) {
+                <li>{{ technology }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="experience"
+    class="experience-section section-space"
+    aria-labelledby="experience-title"
+  >
+    <div class="page-width">
+      <div class="experience-grid">
+        <div class="experience-intro">
+          <p class="eyebrow">{{ text().experience.eyebrow }}</p>
+          <h2 id="experience-title" class="multiline">{{ text().experience.title }}</h2>
+          <p>{{ text().experience.intro }}</p>
+          <a class="text-link" [routerLink]="['/', locale(), 'resume']"
+            >{{ text().hero.secondary }}<app-icon name="arrow-up-right"
+          /></a>
+        </div>
+        <div class="experience-detail">
+          <div class="timeline-top">
+            <span class="company-icon">C<span>.</span></span>
+            <div>
+              <h3>{{ profile.company }}</h3>
+              <p>{{ text().experience.dates }}</p>
+            </div>
+            <span class="experience-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h4>{{ text().experience.role }}</h4>
+          <ul class="experience-bullets">
+            @for (bullet of text().experience.bullets; track bullet) {
+              <li>
+                <app-icon name="check" /><span>{{ bullet }}</span>
+              </li>
+            }
+          </ul>
+          <div class="ownership-note">
+            <span class="status-dot"></span>{{ text().experience.ownership }}
+          </div>
+        </div>
+      </div>
+      <div class="skills-grid">
+        @for (group of skills; track group.id; let index = $index) {
+          <div class="skill-group">
+            <div class="skill-heading">
+              <span class="skill-index">0{{ index + 1 }}</span>
+              <h3>{{ text().experience[group.id] }}</h3>
+              <app-icon
+                [name]="
+                  group.id === 'frontend' ? 'code' : group.id === 'backend' ? 'database' : 'cloud'
+                "
+              />
+            </div>
+            <ul>
+              @for (skill of group.skills; track skill) {
+                <li>{{ skill }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section section-space page-width" aria-labelledby="about-title">
+    <div class="about-copy">
+      <p class="eyebrow">{{ text().about.eyebrow }}</p>
+      <h2 id="about-title" class="multiline">{{ text().about.title }}</h2>
+      <p>{{ text().about.paragraph }}</p>
+      <div class="signature">Henrique Mamprim<span>Full Stack / Cloud / DevOps</span></div>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <span class="principle-icon"><app-icon name="code" /></span>
+        <div>
+          <h3>{{ text().about.application }}</h3>
+          <p>{{ text().about.applicationText }}</p>
+        </div>
+        <span class="principle-index">01</span>
+      </div>
+      <div class="principle">
+        <span class="principle-icon"><app-icon name="cloud" /></span>
+        <div>
+          <h3>{{ text().about.infrastructure }}</h3>
+          <p>{{ text().about.infrastructureText }}</p>
+        </div>
+        <span class="principle-index">02</span>
+      </div>
+      <div class="principle">
+        <span class="principle-icon"><app-icon name="layers" /></span>
+        <div>
+          <h3>{{ text().about.practical }}</h3>
+          <p>{{ text().about.practicalText }}</p>
+        </div>
+        <span class="principle-index">03</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section page-width" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div>
+        <p class="eyebrow">{{ text().contact.eyebrow }}</p>
+        <h2 id="contact-title" class="multiline">{{ text().contact.title }}</h2>
+        <p class="contact-description">{{ text().contact.text }}</p>
+        <a
+          mat-flat-button
+          class="primary-button"
+          [href]="profile.github"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ text().contact.github }}<app-icon name="arrow-up-right"
+        /></a>
+      </div>
+      <div class="contact-links">
+        @if (profile.email; as email) {
+          <a class="contact-row" [href]="'mailto:' + email"
+            ><app-icon name="mail" /><span>{{ email }}</span
+            ><app-icon name="arrow-up-right"
+          /></a>
+        } @else {
+          <div class="contact-row contact-placeholder">
+            <app-icon name="mail" /><span
+              >{{ text().contact.email }}<small>{{ text().contact.pending }}</small></span
+            ><span class="placeholder-dash" aria-hidden="true">—</span>
+          </div>
+        }
+        @if (profile.linkedin; as linkedin) {
+          <a class="contact-row" [href]="linkedin" target="_blank" rel="noopener noreferrer"
+            ><app-icon name="linkedin" /><span>{{ text().contact.linkedin }}</span
+            ><app-icon name="arrow-up-right"
+          /></a>
+        } @else {
+          <div class="contact-row contact-placeholder">
+            <app-icon name="linkedin" /><span
+              >{{ text().contact.linkedin }}<small>{{ text().contact.pending }}</small></span
+            ><span class="placeholder-dash" aria-hidden="true">—</span>
+          </div>
+        }
+        <a class="contact-row" [routerLink]="['/', locale(), 'resume']"
+          ><app-icon name="book" /><span>{{ text().nav.resume }}</span
+          ><app-icon name="arrow-up-right"
+        /></a>
+      </div>
+    </div>
+  </section>
+</main>
+<app-footer [locale]="locale()" />

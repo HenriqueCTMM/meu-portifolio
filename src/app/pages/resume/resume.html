@@ -1,0 +1,78 @@
+<app-header [locale]="locale()" [resumeView]="true" />
+<main id="main" class="resume-page page-width" tabindex="-1">
+  <div class="resume-toolbar flex flex-wrap items-center justify-between gap-4">
+    <a class="text-link" [routerLink]="['/', locale()]"
+      ><app-icon name="arrow-left" />{{ text().controls.back }}</a
+    ><button mat-flat-button class="primary-button" (click)="print()">
+      {{ text().controls.print }}<app-icon name="print" />
+    </button>
+  </div>
+  <article class="resume-paper" aria-labelledby="resume-name">
+    <header class="resume-heading">
+      <p class="eyebrow">{{ text().resume.label }}</p>
+      <h1 id="resume-name">{{ profile.name }}</h1>
+      <p class="resume-role">{{ text().resume.title }}</p>
+      <div class="resume-contacts">
+        <a [href]="profile.github">{{ profile.githubLabel }}</a>
+        @if (profile.email; as email) {
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        }
+        @if (profile.linkedin; as linkedin) {
+          <a [href]="linkedin">LinkedIn</a>
+        }
+      </div>
+      @if (!profile.email || !profile.linkedin) {
+        <p class="resume-pending">{{ text().resume.contactPending }}</p>
+      }
+    </header>
+    <p class="resume-summary">{{ text().resume.summary }}</p>
+    <section class="resume-section" aria-labelledby="cv-experience">
+      <h2 id="cv-experience">{{ text().resume.experience }}</h2>
+      <div class="cv-company">
+        <div>
+          <h3>{{ profile.company }}</h3>
+          <p>{{ text().experience.role }}</p>
+        </div>
+        <span>{{ text().experience.dates }}</span>
+      </div>
+      <ul class="cv-bullets">
+        @for (bullet of text().experience.bullets; track bullet) {
+          <li>{{ bullet }}</li>
+        }
+      </ul>
+    </section>
+    <section class="resume-section" aria-labelledby="cv-skills">
+      <h2 id="cv-skills">{{ text().resume.skills }}</h2>
+      <div class="cv-skills grid gap-3">
+        @for (group of skills; track group.id) {
+          <div>
+            <h3>{{ text().experience[group.id] }}</h3>
+            <p>{{ group.skills.join(' · ') }}</p>
+          </div>
+        }
+      </div>
+    </section>
+    <section class="resume-section" aria-labelledby="cv-projects">
+      <h2 id="cv-projects">{{ text().resume.projects }}</h2>
+      <div class="cv-projects">
+        @for (project of projects; track project.id) {
+          <div class="cv-project">
+            <div class="cv-project-title">
+              <h3>{{ project.name }}</h3>
+              <span>{{ project.context[locale()] }}</span>
+            </div>
+            <p>{{ project.description[locale()] }}</p>
+            <small>{{ project.stack.join(' · ') }}</small>
+            @if (project.source; as source) {
+              <a class="cv-source" [href]="source">{{ source }}</a>
+            }
+          </div>
+        }
+      </div>
+    </section>
+    <footer class="resume-end">
+      <span>{{ profile.name }}</span
+      ><a [href]="portfolioUrl()">{{ portfolioUrl() }}</a>
+    </footer>
+  </article>
+</main>
