@@ -75,9 +75,9 @@ import { Icon } from './icon';
       display: block;
     }
     .architecture {
-      background: #18251e;
-      color: #e2ebde;
-      border: 1px solid #2b3b30;
+      background: light-dark(#18251e, #2b382e);
+      color: light-dark(#e2ebde, var(--ink));
+      border: 1px solid light-dark(#2b3b30, #61745b);
       border-radius: 20px;
       padding: 24px 26px 18px;
       position: relative;
@@ -87,8 +87,10 @@ import { Icon } from './icon';
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: var(--text-small);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
     .diagram-heading > span:first-child {
@@ -105,9 +107,8 @@ import { Icon } from './icon';
       border-radius: 50%;
     }
     .diagram-index {
-      color: #93a48e;
+      color: light-dark(#c2ceba, var(--muted));
       font-family: monospace;
-      font-size: 10px;
     }
     .architecture-art {
       position: relative;
@@ -119,10 +120,10 @@ import { Icon } from './icon';
     }
     .diagram-tag {
       position: absolute;
-      font: 10px monospace;
-      color: #c7d9c0;
-      border: 1px solid #4a604a;
-      background: #1e2e23;
+      font: var(--text-small) monospace;
+      color: light-dark(#c7d9c0, #e4efdd);
+      border: 1px solid light-dark(#4a604a, #7d9075);
+      background: light-dark(#1e2e23, #364538);
       border-radius: 5px;
       padding: 6px 9px;
       z-index: 1;
@@ -145,8 +146,8 @@ import { Icon } from './icon';
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 10px;
-      color: #bbccb4;
+      font-size: var(--text-small);
+      color: light-dark(#c2ceba, var(--muted));
     }
     .diagram-legend app-icon {
       color: #b5dd91;
@@ -157,12 +158,11 @@ import { Icon } from './icon';
       display: flex;
       align-items: center;
       gap: 9px;
-      border-top: 1px solid #39483b;
+      border-top: 1px solid light-dark(#39483b, #61745b);
       padding-top: 16px;
-      font: 10px monospace;
-      letter-spacing: 0.03em;
+      font: var(--text-small) / 1.6 var(--font-body);
       text-transform: uppercase;
-      color: #c6d9bc;
+      color: light-dark(#c6d9bc, #e4efdd);
     }
     .diagram-bottom app-icon {
       margin-left: auto;

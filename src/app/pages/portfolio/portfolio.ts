@@ -13,8 +13,9 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { copy } from '../../content/copy';
 import { Locale, profile } from '../../content/profile';
 import {
+  allProjects,
   featuredProjects,
-  otherProjects,
+  projectCategories,
   ProjectCategory,
   skillGroups,
 } from '../../content/projects';
@@ -24,6 +25,7 @@ import { Footer } from '../../shared/footer';
 import { Icon } from '../../shared/icon';
 import { Architecture } from '../../shared/architecture';
 import { ProjectPreview } from '../../shared/project-preview';
+import { BackendIntegrations } from '../../shared/backend-integrations';
 
 @Component({
   selector: 'app-portfolio',
@@ -36,6 +38,7 @@ import { ProjectPreview } from '../../shared/project-preview';
     Icon,
     Architecture,
     ProjectPreview,
+    BackendIntegrations,
   ],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.scss',
@@ -46,13 +49,21 @@ export class Portfolio {
   readonly text = computed(() => copy[this.locale()]);
   readonly profile = profile;
   readonly featured = featuredProjects;
+  readonly backends = featuredProjects.flatMap(({ id, name, backend }) =>
+    backend ? [{ projectId: id, projectName: name, ...backend }] : [],
+  );
   readonly skills = skillGroups;
   readonly filter = signal<'all' | ProjectCategory>('all');
-  readonly categories = ['all', 'web', 'data', 'academic', 'cloud'] as const;
+  readonly categories = projectCategories;
+  readonly categoryIcons: Record<ProjectCategory, string> = {
+    web: 'code',
+    cms: 'browser',
+    desktop: 'monitor',
+    data: 'database',
+    cloud: 'cloud',
+  };
   readonly projects = computed(() =>
-    otherProjects.filter(
-      (project) => this.filter() === 'all' || project.category === this.filter(),
-    ),
+    allProjects.filter((project) => this.filter() === 'all' || project.category === this.filter()),
   );
   private readonly seo = inject(Seo);
 

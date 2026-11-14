@@ -31,19 +31,18 @@ import { Icon } from './icon';
           <a [routerLink]="['/', locale()]" fragment="projects">{{ text().nav.projects }}</a>
           <a [routerLink]="['/', locale()]" fragment="experience">{{ text().nav.experience }}</a>
           <a [routerLink]="['/', locale()]" fragment="about">{{ text().nav.about }}</a>
-          <a [routerLink]="['/', locale()]" fragment="contact">{{ text().nav.contact }}</a>
         </nav>
         <div class="header-actions">
           <nav class="language-switch" [attr.aria-label]="text().controls.language">
             <a
-              [routerLink]="languagePath('en')"
+              [routerLink]="['/', 'en']"
               lang="en"
               [attr.aria-current]="locale() === 'en' ? 'true' : null"
               >EN</a
             >
             <span aria-hidden="true">/</span>
             <a
-              [routerLink]="languagePath('pt-br')"
+              [routerLink]="['/', 'pt-br']"
               lang="pt-BR"
               [attr.aria-current]="locale() === 'pt-br' ? 'true' : null"
               >PT</a
@@ -58,8 +57,12 @@ import { Icon } from './icon';
           >
             <app-icon [name]="theme.current() === 'light' ? 'moon' : 'sun'" />
           </button>
-          <a mat-stroked-button class="header-resume" [routerLink]="['/', locale(), 'resume']"
-            >{{ text().nav.resume }} <app-icon name="arrow-up-right"
+          <a
+            mat-stroked-button
+            class="header-contact"
+            [routerLink]="['/', locale()]"
+            fragment="contact"
+            >{{ text().hero.secondary }} <app-icon name="arrow-up-right"
           /></a>
           <button
             mat-icon-button
@@ -82,7 +85,6 @@ import { Icon } from './icon';
             <a mat-menu-item [routerLink]="['/', locale()]" fragment="contact">{{
               text().nav.contact
             }}</a>
-            <a mat-menu-item [routerLink]="['/', locale(), 'resume']">{{ text().nav.resume }}</a>
           </mat-menu>
         </div>
       </div>
@@ -91,17 +93,13 @@ import { Icon } from './icon';
 export class Header {
   readonly profile = profile;
   readonly locale = input.required<Locale>();
-  readonly resumeView = input(false);
   readonly text = computed(() => copy[this.locale()]);
   readonly theme = inject(Theme);
   private readonly document = inject(DOCUMENT);
   readonly themeLabel = computed(() =>
     this.theme.current() === 'light' ? this.text().controls.dark : this.text().controls.light,
   );
-  readonly skipHref = computed(() => `${this.locale()}${this.resumeView() ? '/resume' : ''}#main`);
-  languagePath(locale: Locale): string[] {
-    return this.resumeView() ? ['/', locale, 'resume'] : ['/', locale];
-  }
+  readonly skipHref = computed(() => `${this.locale()}#main`);
   skipToMain(event: Event): void {
     event.preventDefault();
     const main = this.document.getElementById('main');

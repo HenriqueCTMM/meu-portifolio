@@ -7,8 +7,8 @@ test('preserves a project subdirectory when resolving localized pages', () => {
     const site = normalizeSiteUrl(input);
     assert.equal(site.pathname, '/portfolio/');
     assert.equal(
-      new URL('pt-br/resume/', site).href,
-      'https://example.com/portfolio/pt-br/resume/',
+      new URL('pt-br/#contact', site).href,
+      'https://example.com/portfolio/pt-br/#contact',
     );
   }
 });

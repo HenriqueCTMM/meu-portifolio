@@ -14,7 +14,7 @@
   align-items: center;
   gap: 8px;
   letter-spacing: 0.065em;
-  font-size: 10px;
+  font-size: var(--text-small);
 }
 .tiny-cross {
   font-size: 20px;
@@ -38,7 +38,7 @@ h1 em {
   letter-spacing: -0.065em;
 }
 .hero-intro {
-  font-size: 16px;
+  font-size: var(--text-body);
   line-height: 1.8;
   color: var(--muted);
   max-width: 450px;
@@ -47,21 +47,28 @@ h1 em {
   margin-top: 29px;
 }
 .hero-actions > .text-link {
-  font-size: 13px;
+  font-size: var(--text-body);
   padding: 10px 6px;
   margin-left: 7px;
 }
 .hero-note {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 36px;
-  font-size: 10px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .hero-note app-icon {
   width: 15px;
   height: 15px;
+}
+.hero-cloud {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 .small-line {
   width: 22px;
@@ -71,16 +78,18 @@ h1 em {
 }
 .note-separator {
   margin: 0 5px;
-  color: var(--line-strong);
+  color: var(--muted);
 }
 .hero-visual {
   padding-top: 3px;
 }
 .visual-caption {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 9px;
+  font-size: var(--text-small);
   letter-spacing: 0.045em;
   padding: 14px 4px 0;
 }
@@ -96,9 +105,9 @@ h1 em {
   gap: 35px;
 }
 .toolkit-label {
-  font-size: 10px;
+  font-size: var(--text-small);
   color: var(--muted);
-  max-width: 90px;
+  max-width: 130px;
   line-height: 1.6;
 }
 .toolkit-list {
@@ -133,6 +142,8 @@ h1 em {
   gap: 22px;
 }
 .featured-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: 13px;
   overflow: hidden;
@@ -148,76 +159,98 @@ h1 em {
 .project-art {
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 .preview-label {
   position: absolute;
   left: 14px;
   top: 12px;
-  font: 8px monospace;
+  font: var(--text-small) monospace;
   letter-spacing: 0.03em;
   border: 1px solid #54644830;
   border-radius: 4px;
   padding: 4px 6px;
-  background: #ffffffe6;
-  color: #4e5848;
+  background: #fff;
+  color: #3d4937;
 }
 .project-number {
   position: absolute;
   right: 15px;
   top: 13px;
-  font: 10px monospace;
-  color: #59644f;
+  font: var(--text-small) monospace;
+  color: #3d4937;
 }
 .featured-content {
   padding: 24px 23px 0;
   display: flex;
   flex-direction: column;
-  min-height: 330px;
+  flex: 1;
 }
-.project-context {
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-  line-height: 1.6;
+.project-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.project-heading h3,
+.project-heading h4 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 28px;
+  color: var(--accent-deep);
+}
+.project-category app-icon {
+  width: 20px;
+  height: 20px;
 }
 .featured-content h3 {
   font-size: 23px;
   line-height: 1.2;
   letter-spacing: -0.04em;
   font-weight: 600;
-  margin-top: 9px;
 }
 .project-description {
-  font-size: 12px;
+  font-size: var(--text-body);
   color: var(--muted);
-  line-height: 1.85;
+  line-height: 1.75;
   margin: 13px 0 20px;
 }
 .stack-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 20px;
 }
 .stack-list li {
-  font-size: 9px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.5;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 4px 7px;
-  color: var(--muted);
-  white-space: nowrap;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 .project-bottom {
+  display: flex;
+  align-items: center;
   border-top: 1px solid var(--line);
   padding: 17px 0;
-  margin-top: auto;
   min-height: 55px;
 }
 .project-bottom > span {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .project-bottom app-icon {
@@ -225,7 +258,78 @@ h1 em {
   height: 14px;
 }
 .project-bottom a {
-  font-size: 11px;
+  font-size: var(--text-small);
+}
+.backend-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.backend-link > span {
+  min-width: 0;
+}
+.backend-link small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-small);
+  margin-bottom: 3px;
+}
+.backend-link strong {
+  font-size: var(--text-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.backend-link:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.backend-link app-icon {
+  width: 16px;
+  height: 16px;
+}
+.backend-section {
+  margin-top: 44px;
+}
+.backend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 24px;
+}
+.backend-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent-deep);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.backend-application,
+.backend-visibility {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.backend-application app-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-deep);
+}
+.backend-card h4 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.backend-visibility app-icon {
+  width: 14px;
+  height: 14px;
 }
 .catalog {
   margin-top: 66px;
@@ -242,12 +346,12 @@ h1 em {
   letter-spacing: -0.04em;
 }
 .catalog-heading p {
-  font-size: 12px;
+  font-size: var(--text-body);
   color: var(--muted);
   margin-top: 6px;
 }
 .catalog-count {
-  font: 10px monospace;
+  font: var(--text-small) monospace;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -258,57 +362,26 @@ h1 em {
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
+  gap: 18px;
 }
 .catalog-card {
   padding: 24px;
-  border-bottom: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  min-height: 225px;
-}
-.catalog-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 21px;
-}
-.catalog-card-top > app-icon {
-  width: 19px;
-  height: 19px;
-  color: var(--muted);
-}
-.catalog-card-top > span {
-  font-size: 8px;
-  color: var(--muted);
-  text-align: right;
 }
 .catalog-card h4 {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.catalog-card > p {
-  font-size: 11px;
-  line-height: 1.8;
-  color: var(--muted);
+.catalog-card .project-description {
   margin: 10px 0 19px;
 }
-.catalog-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 10px;
-  margin-top: auto;
-}
-.catalog-stack li {
-  font: 9px monospace;
-  color: var(--muted);
+.catalog-card .stack-list {
+  margin-bottom: 0;
 }
 .experience-section {
   background: var(--surface-alt);
@@ -321,14 +394,14 @@ h1 em {
   gap: 95px;
 }
 .experience-intro > p:not(.eyebrow) {
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: var(--text-body);
+  line-height: 1.75;
   color: var(--muted);
   max-width: 350px;
   margin: 20px 0;
 }
 .experience-intro > a {
-  font-size: 12px;
+  font-size: var(--text-body);
   margin-top: 3px;
 }
 .experience-detail {
@@ -374,7 +447,7 @@ h1 em {
   letter-spacing: -0.04em;
 }
 .timeline-top p {
-  font: 10px monospace;
+  font: var(--text-small) monospace;
   color: var(--muted);
   margin-top: 4px;
 }
@@ -383,8 +456,8 @@ h1 em {
   font-size: 22px;
 }
 .experience-detail h4 {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--text-body);
+  font-weight: 600;
   margin: 25px 0 19px;
 }
 .experience-bullets {
@@ -396,8 +469,8 @@ h1 em {
   align-items: flex-start;
   gap: 10px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: var(--text-body);
+  line-height: 1.75;
 }
 .experience-bullets app-icon {
   width: 14px;
@@ -412,7 +485,7 @@ h1 em {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .skills-grid {
@@ -430,12 +503,12 @@ h1 em {
   margin-bottom: 18px;
 }
 .skill-index {
-  font: 9px monospace;
+  font: var(--text-small) monospace;
   color: var(--muted);
 }
 .skill-heading h3 {
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--text-body);
+  font-weight: 600;
 }
 .skill-heading app-icon {
   margin-left: auto;
@@ -449,7 +522,7 @@ h1 em {
   gap: 8px 17px;
 }
 .skill-group li {
-  font-size: 11px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 .about-section {
@@ -459,9 +532,9 @@ h1 em {
   align-items: center;
 }
 .about-copy > p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: var(--text-body);
   color: var(--muted);
-  line-height: 1.9;
+  line-height: 1.75;
   margin-top: 23px;
   max-width: 370px;
 }
@@ -475,7 +548,7 @@ h1 em {
   display: block;
   font-family: var(--font-body);
   font-style: normal;
-  font-size: 9px;
+  font-size: var(--text-small);
   letter-spacing: 0.05em;
   color: var(--muted);
   margin-top: 7px;
@@ -504,13 +577,13 @@ h1 em {
   height: 18px;
 }
 .principle h3 {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 .principle p {
-  font-size: 12px;
-  line-height: 1.85;
+  font-size: var(--text-body);
+  line-height: 1.75;
   color: var(--muted);
   max-width: 290px;
   margin-top: 7px;
@@ -518,52 +591,50 @@ h1 em {
 .principle-index {
   margin-left: auto;
   color: var(--muted);
-  font: 10px monospace;
+  font: var(--text-small) monospace;
 }
 .contact-section {
   padding-bottom: 65px;
 }
 .contact-panel {
-  --focus-color: #263923;
-  --contact-muted: #425337;
-  --primary-button-bg: #263923;
-  --primary-button-fg: #fff;
   padding: 52px 56px;
-  background: var(--accent);
-  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent-deep);
   border-radius: 15px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 75px;
-  color: #1f2c1b;
-}
-.contact-panel .eyebrow {
-  color: var(--contact-muted);
+  color: var(--ink);
 }
 .contact-panel h2 {
   font-size: 49px;
 }
 .contact-description {
-  font-size: 13px;
-  color: var(--contact-muted);
-  line-height: 1.9;
+  font-size: var(--text-body);
+  color: var(--muted);
+  line-height: 1.75;
   max-width: 330px;
   margin: 20px 0 25px;
 }
 .contact-links {
   align-self: center;
 }
+.contact-github-intro {
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.75;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
+}
 .contact-row {
   display: flex;
   align-items: center;
   gap: 16px;
   min-height: 76px;
-  border-bottom: 1px solid #7b965c55;
-  color: #1f2c1b;
-  font-size: 14px;
-}
-.contact-row:last-child {
-  border-bottom: 0;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: var(--text-body);
 }
 .contact-row app-icon:first-child {
   width: 18px;
@@ -576,19 +647,12 @@ h1 em {
 }
 .contact-row small {
   display: block;
-  font-size: 10px;
-  color: var(--contact-muted);
+  font-size: var(--text-small);
+  color: var(--muted);
   margin-top: 5px;
-}
-.placeholder-dash {
-  margin-left: auto;
-  color: var(--contact-muted);
 }
 .contact-row > span {
   overflow-wrap: anywhere;
-}
-.contact-placeholder {
-  color: #3f5035;
 }
 @media (min-width: 1400px) {
   .hero {
@@ -604,15 +668,11 @@ h1 em {
   h1 {
     font-size: clamp(3.3rem, 6.2vw, 4.5rem);
   }
-  .hero-eyebrow {
-    font-size: 8px;
-  }
   .featured-grid {
     gap: 15px;
   }
   .featured-content {
     padding: 22px 17px 0;
-    min-height: 365px;
   }
   .featured-content h3 {
     font-size: 21px;
@@ -644,9 +704,6 @@ h1 em {
     max-width: 600px;
     margin-top: 22px;
   }
-  .hero-eyebrow {
-    font-size: 10px;
-  }
   .hero-intro {
     max-width: 500px;
   }
@@ -666,14 +723,13 @@ h1 em {
   .toolkit-label {
     max-width: none;
     flex-basis: 100%;
-    font-size: 9px;
   }
   .toolkit-list {
     justify-content: space-between;
     gap: 12px;
   }
   .toolkit-list > span {
-    font-size: 13px;
+    font-size: var(--text-small);
     gap: 6px;
   }
   .toolkit-end {
@@ -684,17 +740,10 @@ h1 em {
     gap: 22px;
   }
   .featured-content {
-    min-height: 0;
     padding: 24px 25px 0;
   }
   .featured-content h3 {
     font-size: 26px;
-  }
-  .project-description {
-    font-size: 13px;
-  }
-  .stack-list li {
-    font-size: 10px;
   }
   .project-bottom {
     padding-block: 18px;
@@ -710,6 +759,12 @@ h1 em {
   .catalog {
     margin-top: 45px;
   }
+  .backend-grid {
+    grid-template-columns: 1fr;
+  }
+  .backend-card {
+    padding: 24px;
+  }
   .catalog-heading h3 {
     font-size: 23px;
   }
@@ -718,9 +773,6 @@ h1 em {
   }
   .catalog-card {
     padding: 22px;
-  }
-  .catalog-card-top > span {
-    font-size: 8px;
   }
   .catalog-filters {
     margin-top: 22px;
@@ -746,9 +798,6 @@ h1 em {
   }
   .skill-group ul {
     gap: 9px 18px;
-  }
-  .skill-group li {
-    font-size: 12px;
   }
   .about-copy > p:not(.eyebrow) {
     max-width: 500px;
@@ -778,18 +827,10 @@ h1 em {
   h1 {
     font-size: 3.45rem;
   }
-  .hero-eyebrow {
-    font-size: 8px;
-  }
-  .hero-intro {
-    font-size: 14px;
-  }
   .hero-note {
-    font-size: 9px;
     gap: 5px;
   }
   .hero-actions > .text-link {
-    font-size: 12px;
     margin-left: 0;
   }
   .toolkit-list {
@@ -798,13 +839,10 @@ h1 em {
     gap: 16px 22px;
   }
   .toolkit-list > span {
-    font-size: 13px;
+    font-size: var(--text-small);
   }
   .catalog-grid {
     grid-template-columns: 1fr;
-  }
-  .catalog-card {
-    min-height: 205px;
   }
   .catalog-heading {
     align-items: flex-start;
@@ -812,18 +850,8 @@ h1 em {
   .catalog-heading h3 {
     font-size: 21px;
   }
-  .catalog-heading p {
-    font-size: 11px;
-  }
   .catalog-count {
-    font-size: 9px;
     padding-top: 7px;
-  }
-  .catalog-card-top > span {
-    font-size: 9px;
-  }
-  .catalog-card > p {
-    font-size: 12px;
   }
   .contact-panel {
     padding: 28px 25px;

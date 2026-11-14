@@ -103,7 +103,8 @@ import { PreviewKind } from '../content/projects';
     }
     .preview-stage {
       position: relative;
-      min-height: 265px;
+      height: 265px;
+      padding-top: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,12 +141,12 @@ import { PreviewKind } from '../content/projects';
       gap: 10px;
     }
     .mock-brand {
-      font-size: 12px;
+      font-size: var(--text-small);
       letter-spacing: -0.5px;
       font-weight: 700;
     }
     .mock-brand span {
-      color: #52713d;
+      color: #405830;
     }
     .mock-search {
       height: 8px;
@@ -155,10 +156,11 @@ import { PreviewKind } from '../content/projects';
       margin-left: auto;
     }
     .mock-avatar {
-      font-size: 8px;
+      font-size: var(--text-small);
       font-style: normal;
-      width: 17px;
-      height: 17px;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
       background: #e7edde;
       border-radius: 50%;
       display: grid;
@@ -283,9 +285,9 @@ import { PreviewKind } from '../content/projects';
       padding: 18px 15px;
     }
     .mini-eyebrow {
-      font: 7px monospace;
-      letter-spacing: 0.14em;
-      color: #73716e;
+      font: var(--text-small) monospace;
+      letter-spacing: 0.03em;
+      color: #514e49;
     }
     .wide {
       width: 120px;
@@ -371,12 +373,12 @@ import { PreviewKind } from '../content/projects';
       place-items: center;
       border-radius: 50%;
       background: #d7edc2;
-      font-size: 13px;
+      font-size: var(--text-small);
       color: #425333;
     }
     .reservation-card {
       background: #fffdf8;
-      width: 175px;
+      width: 210px;
       padding: 18px;
       border-radius: 10px;
       box-shadow: 0 15px 30px #6d48251a;
@@ -426,7 +428,7 @@ import { PreviewKind } from '../content/projects';
       border-radius: 3px;
       display: grid;
       place-items: center;
-      font-size: 10px;
+      font-size: var(--text-small);
       font-style: normal;
     }
     .reservation-tables .chosen {
@@ -452,7 +454,7 @@ import { PreviewKind } from '../content/projects';
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: var(--text-small);
     }
     .reservation-action span {
       width: 60px;
@@ -477,16 +479,13 @@ import { PreviewKind } from '../content/projects';
     }
     @media (max-width: 600px) {
       .preview-stage {
-        min-height: 250px;
+        height: 250px;
       }
       .crm-window {
         max-width: 370px;
       }
       .email-window {
         max-width: 340px;
-      }
-      .reservation-card {
-        width: 180px;
       }
     }
   `,

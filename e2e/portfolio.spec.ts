@@ -10,8 +10,8 @@ test('opens in English with real project links and no runtime errors', async ({
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('to the cloud.');
   await expect(page.locator('.featured-card')).toHaveCount(3);
-  await expect(page.locator('[data-project="reservae"]')).toContainText(
-    'University extension project',
+  await expect(page.locator('.featured-card[data-project="reservae"]')).toContainText(
+    'A restaurant reservation project',
   );
   await expect(page.getByRole('link', { name: 'Frontend source' })).toHaveAttribute(
     'href',
@@ -29,7 +29,7 @@ test('opens in English with real project links and no runtime errors', async ({
   expect(errors).toEqual([]);
 });
 
-test('switches language and keeps the résumé route', async ({ page }) => {
+test('switches between the localized portfolio routes', async ({ page }) => {
   await page.goto('en/');
   await page
     .getByRole('navigation', { name: 'Choose language' })
@@ -39,16 +39,13 @@ test('switches language and keeps the résumé route', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('até a nuvem.');
   await expect(page).toHaveTitle(/Full Stack/);
-  await page.getByRole('link', { name: 'Ver currículo', exact: true }).first().click();
-  await expect(page).toHaveURL(/\/pt-br\/resume\/?$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Henrique Mamprim');
   await page
     .getByRole('navigation', { name: 'Escolher idioma' })
     .getByRole('link', { name: 'EN', exact: true })
     .click();
-  await expect(page).toHaveURL(/\/en\/resume\/?$/);
+  await expect(page).toHaveURL(/\/en\/?$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page).toHaveTitle(/^Résumé/);
+  await expect(page).toHaveTitle(/Full-Stack Engineer/);
 });
 
 test('persists theme across reloads and routes', async ({ page }, testInfo) => {
@@ -62,23 +59,67 @@ test('persists theme across reloads and routes', async ({ page }, testInfo) => {
     fullPage: true,
     animations: 'disabled',
   });
-  await page.getByRole('link', { name: 'View résumé', exact: true }).first().click();
+  await page
+    .getByRole('navigation', { name: 'Choose language' })
+    .getByRole('link', { name: 'PT', exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/pt-br\/?$/);
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await page.getByRole('button', { name: 'Ativar tema claro' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('filters the complementary catalogue', async ({ page }) => {
-  await page.goto('en/');
-  await expect(page.locator('.catalog-card')).toHaveCount(8);
-  await page.getByRole('radio', { name: 'Academic', exact: true }).click();
-  await expect(page.locator('.catalog-card')).toHaveCount(2);
-  await expect(page.locator('.catalog')).toContainText('DoeFácil');
-  await page.getByRole('radio', { name: 'Cloud labs', exact: true }).click();
-  await expect(page.locator('.catalog-card')).toHaveCount(1);
-  await expect(page.locator('.catalog')).toContainText('SearXNG Deployment Lab');
-  await page.getByRole('radio', { name: 'All projects', exact: true }).click();
-  await expect(page.locator('.catalog-card')).toHaveCount(8);
+test('filters the complete project catalogue', async ({ page }) => {
+  for (const locale of ['en', 'pt-br']) {
+    const english = locale === 'en';
+    await page.goto(`${locale}/`);
+    await expect(page.locator('.catalog-card')).toHaveCount(10);
+    await expect(page.locator('.catalog-count')).toHaveText(
+      english ? '10 projects' : '10 projetos',
+    );
+    await expect(page.getByRole('heading', { name: /^(DoeFácil|Tic-Tac-Toe)$/ })).toHaveCount(0);
+    const bvmi = page.locator('[data-project="bvmi"]');
+    await expect(bvmi).toContainText(english ? 'custom-built theme' : 'tema próprio');
+    await expect(bvmi).toContainText(english ? 'news sitemaps' : 'sitemaps de notícias');
+    await expect(
+      bvmi
+        .getByRole('list', { name: english ? 'Technologies' : 'Tecnologias' })
+        .getByRole('listitem'),
+    ).toHaveText(['WordPress', 'PHP']);
+
+    const filters = [
+      {
+        label: english ? 'Web applications' : 'Aplicações web',
+        projects: ['InduXdata CRM', 'Email Campaign Manager', 'Reservaê', 'Roteirum'],
+      },
+      {
+        label: english ? 'Websites & CMS' : 'Sites e CMS',
+        projects: ['CityCorp', 'BVMI'],
+      },
+      {
+        label: english ? 'Desktop applications' : 'Aplicações desktop',
+        projects: ['ZenCodeERP'],
+      },
+      {
+        label: english ? 'Data & automation' : 'Dados e automação',
+        projects: ['Market Analysis Tools', 'Licensing Data Crawler'],
+      },
+      {
+        label: english ? 'Infrastructure' : 'Infraestrutura',
+        projects: ['SearXNG Deployment Lab'],
+      },
+    ];
+    for (const filter of filters) {
+      const toggle = page.getByRole('radio', { name: filter.label, exact: true });
+      await toggle.click();
+      await expect(toggle).toBeChecked();
+      await expect(page.locator('.catalog-card h4')).toHaveText(filter.projects);
+    }
+    await page
+      .getByRole('radio', { name: english ? 'All projects' : 'Todos os projetos', exact: true })
+      .click();
+    await expect(page.locator('.catalog-card')).toHaveCount(10);
+  }
 });
 
 test('provides keyboard skip navigation and working section links', async ({ page, isMobile }) => {
@@ -87,14 +128,19 @@ test('provides keyboard skip navigation and working section links', async ({ pag
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
+  for (const [projectId, backendName] of [
+    ['induxdata', 'induxdata-backend'],
+    ['email', 'project-photon'],
+  ]) {
+    await page.getByRole('link', { name: `Explore the backend ${backendName}` }).click();
+    await expect(page).toHaveURL(new RegExp(`#backend-${projectId}$`));
+    await expect(page.getByRole('heading', { name: backendName, exact: true })).toBeInViewport();
+  }
   if (isMobile) {
     await page.getByRole('button', { name: 'Open navigation' }).click();
     await page.getByRole('menuitem', { name: 'Contact', exact: true }).click();
   } else {
-    await page
-      .getByRole('navigation', { name: 'Main navigation' })
-      .getByRole('link', { name: 'Contact', exact: true })
-      .click();
+    await page.getByRole('banner').getByRole('link', { name: 'Get in touch', exact: true }).click();
   }
   await expect(page).toHaveURL(/#contact$/);
   await expect(
@@ -116,28 +162,36 @@ test('works when browser storage is unavailable', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('renders the résumé for printing, including from dark mode', async ({ page }, testInfo) => {
-  await page.goto('en/resume/');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.evaluate(() => {
-    window.print = () => {
-      document.body.dataset['printed'] = 'true';
-    };
-  });
-  await page.getByRole('button', { name: 'Print / Save as PDF' }).click();
-  await expect(page.locator('body')).toHaveAttribute('data-printed', 'true');
-  await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('.site-header')).toBeHidden();
-  await expect(page.locator('.resume-toolbar')).toBeHidden();
-  await expect(page.locator('.resume-paper')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
-  await page.screenshot({ path: testInfo.outputPath('resume-print.png'), fullPage: true });
-  const pdf = await page.pdf({
-    path: testInfo.outputPath('resume.pdf'),
-    format: 'A4',
-    preferCSSPageSize: true,
-  });
-  expect(pdf.subarray(0, 4).toString()).toBe('%PDF');
-  expect(pdf.length).toBeGreaterThan(10_000);
+test('provides direct contact in both languages', async ({ page }) => {
+  for (const locale of ['en', 'pt-br']) {
+    const english = locale === 'en';
+    await page.goto(`${locale}/`);
+    for (const selector of ['.hero-actions', '.experience-intro']) {
+      await page
+        .locator(selector)
+        .getByRole('link', { name: english ? 'Get in touch' : 'Entrar em contato', exact: true })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/?#contact$`));
+      await expect(page.locator('#contact-title')).toBeInViewport();
+    }
+    const linkedin = page.getByRole('link', {
+      name: english ? 'Let’s talk on LinkedIn' : 'Conversar no LinkedIn',
+      exact: true,
+    });
+    await expect(linkedin).toBeInViewport();
+    await expect(linkedin).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/henrique-mamprim-220610247/',
+    );
+    await expect(linkedin).toHaveAttribute('target', '_blank');
+    await expect(linkedin).toHaveAttribute('rel', 'noopener noreferrer');
+    await expect(page.locator('.contact-links a')).toHaveAttribute(
+      'href',
+      'https://github.com/HenriqueCTMM',
+    );
+    await expect(page.locator('a[href*="resume"], a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.locator('.contact-placeholder')).toHaveCount(0);
+  }
 });
 
 test('avoids horizontal overflow at small and large widths in both languages', async ({ page }) => {

@@ -10,11 +10,10 @@ export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
 
-  update(locale: Locale, resume = false): void {
+  update(locale: Locale): void {
     const text = copy[locale].seo;
-    const title = resume ? text.resumeTitle : text.title;
-    const description = resume ? text.resumeDescription : text.description;
-    const canonical = pageUrl(locale, resume);
+    const { title, description } = text;
+    const canonical = pageUrl(locale);
     this.document.documentElement.lang = locale === 'en' ? 'en' : 'pt-BR';
     this.title.setTitle(title);
     for (const [name, content] of Object.entries({
@@ -41,9 +40,9 @@ export class Seo {
       .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
     this.link({ rel: 'canonical', href: canonical });
-    this.link({ rel: 'alternate', hreflang: 'en', href: pageUrl('en', resume) });
-    this.link({ rel: 'alternate', hreflang: 'pt-BR', href: pageUrl('pt-br', resume) });
-    this.link({ rel: 'alternate', hreflang: 'x-default', href: pageUrl('en', resume) });
+    this.link({ rel: 'alternate', hreflang: 'en', href: pageUrl('en') });
+    this.link({ rel: 'alternate', hreflang: 'pt-BR', href: pageUrl('pt-br') });
+    this.link({ rel: 'alternate', hreflang: 'x-default', href: pageUrl('en') });
     let structuredData = this.document.getElementById('profile-schema');
     if (!structuredData) {
       structuredData = this.document.createElement('script');
@@ -56,8 +55,8 @@ export class Seo {
       '@type': 'Person',
       name: profile.name,
       url: pageUrl(locale),
-      jobTitle: copy[locale].resume.title,
-      sameAs: [profile.github, ...(profile.linkedin ? [profile.linkedin] : [])],
+      jobTitle: profile.title[locale],
+      sameAs: [profile.github, profile.linkedin],
       knowsAbout: [
         'Angular',
         'TypeScript',

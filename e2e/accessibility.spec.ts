@@ -4,11 +4,11 @@ import { expect, test } from '@playwright/test';
 test('keeps keyboard focus visible on the contact panel in dark mode', async ({ page }) => {
   await page.goto('en/');
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-  await page.getByRole('link', { name: 'Find me on GitHub' }).focus();
+  await page.getByRole('link', { name: 'Let’s talk on LinkedIn' }).focus();
   await page.keyboard.press('Tab');
-  const resumeLink = page.locator('.contact-links a');
-  await expect(resumeLink).toBeFocused();
-  const contrast = await resumeLink.evaluate((element) => {
+  const githubLink = page.locator('.contact-links a');
+  await expect(githubLink).toBeFocused();
+  const contrast = await githubLink.evaluate((element) => {
     const luminance = (color: string) => {
       const channels = color
         .match(/\d+/g)!
@@ -30,6 +30,35 @@ test('keeps keyboard focus visible on the contact panel in dark mode', async ({ 
 });
 
 for (const locale of ['en', 'pt-br']) {
+  test(`keeps supporting text readable in ${locale}`, async ({ page }) => {
+    await page.goto(`${locale}/`);
+    for (const theme of ['light', 'dark']) {
+      if (theme === 'dark') await page.locator('.theme-button').click();
+      const smallText = await page.locator('header, main, footer').evaluateAll((regions) =>
+        regions.flatMap((region) =>
+          [...region.querySelectorAll<HTMLElement>('*')]
+            .filter(
+              (element) =>
+                element.getClientRects().length > 0 &&
+                [...element.childNodes].some(
+                  (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+                ) &&
+                parseFloat(getComputedStyle(element).fontSize) < 14,
+            )
+            .map((element) => ({
+              text: element.textContent?.trim(),
+              size: getComputedStyle(element).fontSize,
+            })),
+        ),
+      );
+      expect(smallText, `${locale} / ${theme}: supporting text must be at least 14px`).toEqual([]);
+      const contrast = await new AxeBuilder({ page })
+        .withRules(['color-contrast-enhanced'])
+        .analyze();
+      expect(contrast.violations, JSON.stringify(contrast.violations, null, 2)).toEqual([]);
+    }
+  });
+
   test(`has no automated WCAG A/AA violations in ${locale}`, async ({ page }) => {
     await page.goto(`${locale}/`);
     await expect(page.locator('.featured-card')).toHaveCount(3);
@@ -40,10 +69,5 @@ for (const locale of ['en', 'pt-br']) {
         .analyze();
       expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
     }
-    await page.goto(`${locale}/resume/`);
-    const result = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
   });
 }

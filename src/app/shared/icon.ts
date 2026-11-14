@@ -23,9 +23,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       @case ('arrow-up') {
         <path d="M12 20V4m-6 6 6-6 6 6" />
       }
-      @case ('arrow-left') {
-        <path d="M20 12H4m6-6-6 6 6 6" />
-      }
       @case ('moon') {
         <path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z" />
       }
@@ -38,6 +35,14 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       }
       @case ('code') {
         <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />
+      }
+      @case ('browser') {
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
+      }
+      @case ('monitor') {
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8m-4-4v4" />
       }
       @case ('cloud') {
         <path d="M7 19a5 5 0 1 1 .5-10 6.5 6.5 0 0 1 12.3 1.8A4.2 4.2 0 0 1 18 19Z" />
@@ -56,10 +61,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       @case ('linkedin') {
         <rect x="3" y="3" width="18" height="18" rx="2" />
         <path d="M7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
-      }
-      @case ('print') {
-        <path d="M6 9V3h12v6M6 17H4V9h16v8h-2M6 14h12v7H6Z" />
-        <path d="M17 11h.01" />
       }
       @case ('check') {
         <path d="m5 12 4 4L19 6" />

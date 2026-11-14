@@ -6,7 +6,7 @@ import { normalizeSiteUrl } from './site.mjs';
 const config = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
 const site = normalizeSiteUrl(process.env['SITE_URL'] || config.url);
 const output = new URL('../dist/henrique-portfolio/browser/', import.meta.url);
-const urls = ['en/', 'pt-br/', 'en/resume/', 'pt-br/resume/'];
+const urls = ['en/', 'pt-br/'];
 const escapeXml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 

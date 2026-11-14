@@ -18,7 +18,32 @@ test('ships localized HTML and metadata without JavaScript', async ({ request, b
     const page = await context.newPage();
     await page.goto(new URL(`${locale}/`, test.info().project.use.baseURL).href);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'InduXdata CRM' })).toBeVisible();
+    await expect(
+      page.locator('.featured-card').getByRole('heading', { name: 'InduXdata CRM' }),
+    ).toBeVisible();
+    await expect(page.locator('.catalog-card')).toHaveCount(10);
+    const integrations = page.getByRole('region', {
+      name: locale === 'en' ? 'Data integrations' : 'Integrações de dados',
+      exact: true,
+    });
+    await expect(
+      integrations.getByRole('heading', { name: 'Investimentos Diretos' }),
+    ).toBeVisible();
+    await expect(integrations.getByRole('heading', { name: 'Indústrias Premium' })).toBeVisible();
+    await expect(integrations).toContainText('induxdata-backend');
+    await expect(integrations).toContainText(
+      locale === 'en'
+        ? 'I developed the microservices and their integrations.'
+        : 'Desenvolvi os microsserviços e suas integrações.',
+    );
+    const schema = JSON.parse((await page.locator('#profile-schema').textContent())!);
+    expect(schema.jobTitle).toBe(
+      locale === 'en'
+        ? 'Full-Stack Software Engineer | Cloud & DevOps'
+        : 'Desenvolvedor Full Stack | Cloud e DevOps',
+    );
+    expect(schema.sameAs).toContain('https://www.linkedin.com/in/henrique-mamprim-220610247/');
+    await expect(page.locator('a[href*="resume"]')).toHaveCount(0);
     await context.close();
   }
 });
@@ -26,14 +51,26 @@ test('ships localized HTML and metadata without JavaScript', async ({ request, b
 test('serves discovery assets and a genuine static 404', async ({ request }) => {
   const sitemap = await request.get('sitemap.xml');
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain(new URL('pt-br/resume/', url).href);
+  const sitemapXml = await sitemap.text();
+  expect(sitemapXml).toContain(new URL('en/', url).href);
+  expect(sitemapXml).toContain(new URL('pt-br/', url).href);
+  expect(sitemapXml).not.toContain('/resume/');
+  expect(sitemapXml.match(/<loc>/g)).toHaveLength(2);
   expect(await (await request.get('robots.txt')).text()).toContain(
     new URL('sitemap.xml', url).href,
   );
   const image = await request.get('social-card.png');
   expect(image.status()).toBe(200);
   expect(image.headers()['content-type']).toBe('image/png');
-  const missing = await request.get('does-not-exist/');
-  expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain('Page not found');
+  for (const path of [
+    'does-not-exist/',
+    'en/resume/',
+    'pt-br/resume/',
+    'en/resume/index.html',
+    'pt-br/resume/index.html',
+  ]) {
+    const missing = await request.get(path);
+    expect(missing.status(), path).toBe(404);
+    expect(await missing.text()).toContain('Page not found');
+  }
 });
