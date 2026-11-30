@@ -55,7 +55,15 @@ test('serves discovery assets and a genuine static 404', async ({ request }) => 
   expect(sitemapXml).toContain(new URL('en/', url).href);
   expect(sitemapXml).toContain(new URL('pt-br/', url).href);
   expect(sitemapXml).not.toContain('/resume/');
-  expect(sitemapXml.match(/<loc>/g)).toHaveLength(2);
+  expect(sitemapXml.match(/<loc>/g)).toHaveLength(6);
+  for (const path of [
+    'en/projects/induxdata/',
+    'en/projects/email-campaign-manager/',
+    'pt-br/projetos/induxdata/',
+    'pt-br/projetos/email-campaign-manager/',
+  ]) {
+    expect(sitemapXml).toContain(new URL(path, url).href);
+  }
   expect(await (await request.get('robots.txt')).text()).toContain(
     new URL('sitemap.xml', url).href,
   );
@@ -68,6 +76,9 @@ test('serves discovery assets and a genuine static 404', async ({ request }) => 
     'pt-br/resume/',
     'en/resume/index.html',
     'pt-br/resume/index.html',
+    'en/projects/reservae/',
+    'pt-br/projetos/reservae/',
+    'en/projects/unknown/',
   ]) {
     const missing = await request.get(path);
     expect(missing.status(), path).toBe(404);

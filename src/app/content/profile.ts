@@ -29,3 +29,7 @@ export const profile = {
 export function pageUrl(locale: Locale): string {
   return new URL(`${locale}/`, profile.siteUrl).href;
 }
+
+export function projectPath(locale: Locale, slug: string): string {
+  return `/${locale}/${locale === 'en' ? 'projects' : 'projetos'}/${slug}`;
+}

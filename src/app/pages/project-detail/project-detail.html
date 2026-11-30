@@ -1,0 +1,143 @@
+<div id="top"></div>
+<app-header
+  [locale]="locale()"
+  [pagePath]="path()"
+  [englishPath]="projectPath('en', project().details.slug)"
+  [portuguesePath]="projectPath('pt-br', project().details.slug)"
+/>
+<main id="main" class="case-study page-width" tabindex="-1">
+  <a class="text-link case-back" [routerLink]="['/', locale()]" fragment="projects">
+    <app-icon name="arrow-left" />{{ text().projectDetails.back }}
+  </a>
+
+  <article>
+    <header class="case-hero">
+      <div>
+        <p class="eyebrow">{{ text().projectDetails.eyebrow }}</p>
+        <h1>{{ project().name }}</h1>
+        <p class="case-summary">{{ content().summary }}</p>
+        <div class="case-role">
+          <span class="eyebrow">{{ text().projectDetails.role }}</span>
+          <p>{{ content().role }}</p>
+        </div>
+        @if (project().source; as source) {
+          <a class="text-link" [href]="source" target="_blank" rel="noopener noreferrer">
+            {{ text().projects.source }}<app-icon name="arrow-up-right" />
+          </a>
+        }
+      </div>
+      @if (project().preview; as preview) {
+        <figure class="case-preview">
+          <app-project-preview [kind]="preview" />
+          <figcaption>{{ text().projects.preview }}</figcaption>
+        </figure>
+      }
+    </header>
+
+    <section class="case-section case-introduction" aria-labelledby="challenge-title">
+      <div>
+        <span class="section-number" aria-hidden="true">01</span>
+        <h2 id="challenge-title">{{ text().projectDetails.challenge }}</h2>
+      </div>
+      <p>{{ content().challenge }}</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="contributions-title">
+      <span class="section-number" aria-hidden="true">02</span>
+      <h2 id="contributions-title">{{ text().projectDetails.contributions }}</h2>
+      <ul class="contribution-list">
+        @for (contribution of content().contributions; track contribution) {
+          <li>
+            <app-icon name="check" />
+            <p>{{ contribution }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="case-section" aria-labelledby="architecture-title">
+      <span class="section-number" aria-hidden="true">03</span>
+      <h2 id="architecture-title">{{ text().projectDetails.architecture }}</h2>
+      <ol class="architecture-flow" [attr.aria-label]="text().projectDetails.flow">
+        @for (step of content().architecture; track step.title; let index = $index) {
+          <li>
+            <span class="step-number" aria-hidden="true">0{{ index + 1 }} /</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        }
+      </ol>
+      <div class="technology-groups">
+        <section aria-labelledby="frontend-title">
+          <h3 id="frontend-title">{{ text().projects.frontendTechnologies }}</h3>
+          <ul class="case-stack">
+            @for (technology of project().stack; track technology) {
+              <li>{{ technology }}</li>
+            }
+          </ul>
+        </section>
+        @if (project().backend; as backend) {
+          <section aria-labelledby="backend-title">
+            <h3 id="backend-title">{{ text().backends.technologies }}</h3>
+            <ul class="case-stack">
+              @for (technology of backend.stack; track technology) {
+                <li>{{ technology }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+      @if (project().backend?.integrations; as integrations) {
+        <section class="case-integrations" aria-labelledby="integrations-title">
+          <h3 id="integrations-title">{{ text().integrations.title }}</h3>
+          <p>{{ integrations.summary[locale()] }}</p>
+          <div class="integration-services">
+            @for (service of integrations.services; track service.id) {
+              <div>
+                <h4>{{ service.name }}</h4>
+                <p>{{ service.description[locale()] }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      }
+    </section>
+
+    <section class="case-section" aria-labelledby="decisions-title">
+      <span class="section-number" aria-hidden="true">04</span>
+      <h2 id="decisions-title">{{ text().projectDetails.decisions }}</h2>
+      <div class="decision-list">
+        @for (decision of content().decisions; track decision.title) {
+          <section>
+            <h3>{{ decision.title }}</h3>
+            <p>{{ decision.description }}</p>
+          </section>
+        }
+      </div>
+    </section>
+
+    <section class="case-section case-outcome" aria-labelledby="outcome-title">
+      <span class="section-number" aria-hidden="true">05</span>
+      <h2 id="outcome-title">{{ text().projectDetails.outcome }}</h2>
+      <p>{{ content().outcome }}</p>
+      <a mat-flat-button class="primary-button" [routerLink]="['/', locale()]" fragment="contact">
+        {{ text().projectDetails.contact }}<app-icon name="arrow-up-right" />
+      </a>
+    </section>
+  </article>
+
+  @if (other(); as nextProject) {
+    <nav class="case-next" [attr.aria-label]="text().projectDetails.next">
+      <div>
+        <p class="eyebrow">{{ text().projectDetails.next }}</p>
+        <a class="text-link" [routerLink]="projectPath(locale(), nextProject.details.slug)">
+          {{ nextProject.name }}<app-icon name="arrow-right" />
+        </a>
+      </div>
+      <a class="text-link" [routerLink]="['/', locale()]" fragment="projects">
+        {{ text().projectDetails.back }}<app-icon name="arrow-up-right" />
+      </a>
+    </nav>
+  }
+</main>
+<app-footer [locale]="locale()" [pagePath]="path()" />

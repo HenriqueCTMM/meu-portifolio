@@ -37,6 +37,17 @@ Os destaques profissionais também apresentam seus backends na área **Backend e
 
 O campo opcional `backend.integrations` descreve os microsserviços **Investimentos Diretos** e **Indústrias Premium**, vinculados ao `induxdata-backend`. A área **Integrações de dados** explica suas funções, a autoria dos serviços e integrações, e o fluxo frontend → backend principal → microsserviços. Os nomes dos serviços são preservados nos dois idiomas, com descrições traduzidas.
 
+### Páginas de detalhes em avaliação
+
+InduXdata CRM e Email Campaign Manager têm estudos de caso bilíngues, acessíveis por **Ver detalhes** nos destaques e no catálogo:
+
+- `/pt-br/projetos/induxdata/` e `/en/projects/induxdata/`.
+- `/pt-br/projetos/email-campaign-manager/` e `/en/projects/email-campaign-manager/`.
+
+As páginas apresentam desafio, participação, arquitetura, tecnologias, decisões técnicas e solução entregue. As interfaces permanecem ilustrativas; o conteúdo utiliza as informações já descritas no portfólio, sem métricas de impacto estimadas. A troca de idioma preserva o projeto, o tema é compartilhado e os links permitem voltar aos projetos, acessar o outro estudo de caso e chegar ao contato.
+
+O campo opcional `Project.details` em `src/app/content/projects.ts` concentra o slug e o conteúdo traduzido. Apenas projetos com esse campo recebem links e rotas de detalhes. As quatro páginas são pré-renderizadas, possuem metadados próprios e entram automaticamente no sitemap a partir do HTML produzido pelo build.
+
 ## Build e prévia
 
 ```sh

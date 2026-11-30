@@ -23,6 +23,21 @@ export interface ProjectBackend {
   integrations?: BackendIntegrationsContent;
 }
 
+export interface ProjectDetailContent {
+  summary: string;
+  challenge: string;
+  role: string;
+  contributions: readonly string[];
+  architecture: readonly { title: string; description: string }[];
+  decisions: readonly { title: string; description: string }[];
+  outcome: string;
+}
+
+export interface ProjectDetails {
+  slug: string;
+  content: Localized<ProjectDetailContent>;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -32,7 +47,10 @@ export interface Project {
   backend?: ProjectBackend;
   preview?: PreviewKind;
   source?: string;
+  details?: ProjectDetails;
 }
+
+export type DetailedProject = Project & { details: ProjectDetails };
 
 export const featuredProjects: readonly Project[] = [
   {
@@ -86,6 +104,106 @@ export const featuredProjects: readonly Project[] = [
       },
     },
     preview: 'crm',
+    details: {
+      slug: 'induxdata',
+      content: {
+        en: {
+          summary:
+            'A business CRM connecting an Angular interface, business APIs, background jobs and data-enrichment microservices.',
+          challenge:
+            'Bring business operations, company information and follow-ups together in a CRM, while maintaining and modernizing the application and the cloud infrastructure behind it.',
+          role: 'End-to-end development and modernization, from the application to the cloud infrastructure.',
+          contributions: [
+            'Developed the Angular frontend and the Node.js / TypeScript backend, including APIs and business rules.',
+            'Implemented background processing for reports, appointments and email follow-ups with BullMQ and Redis.',
+            'Developed the Investimentos Diretos and Indústrias Premium microservices and their integrations with the main backend.',
+          ],
+          architecture: [
+            {
+              title: 'Angular frontend',
+              description:
+                'The user interface accesses business data and operations through the main backend.',
+            },
+            {
+              title: 'induxdata-backend',
+              description: 'Node.js APIs coordinate business rules, data access and integrations.',
+            },
+            {
+              title: 'Data and background jobs',
+              description:
+                'Prisma and SQL Server support persistence; BullMQ and Redis process background tasks.',
+            },
+          ],
+          decisions: [
+            {
+              title: 'A single entry point for integrations',
+              description:
+                'The frontend accesses the data microservices exclusively through the main backend, which coordinates requests and provides the resulting data.',
+            },
+            {
+              title: 'Background processing',
+              description:
+                'Reports, appointments and email follow-ups use queues, separating these tasks from the application’s HTTP request flow.',
+            },
+            {
+              title: 'Company-data enrichment',
+              description:
+                'The microservices cross-reference internal corporate databases with public data from Brazil’s Federal Revenue Service and import the results into the user’s database.',
+            },
+          ],
+          outcome:
+            'A CRM spanning interface, business logic, persistence and background processing, with integrated services for finding active projects and enriching industrial-company records.',
+        },
+        'pt-br': {
+          summary:
+            'CRM empresarial que conecta uma interface Angular, APIs de negócio, tarefas em segundo plano e microsserviços de enriquecimento de dados.',
+          challenge:
+            'Reunir operações de negócio, informações de empresas e follow-ups em um CRM, mantendo e modernizando a aplicação e a infraestrutura cloud que a sustenta.',
+          role: 'Desenvolvimento e modernização de ponta a ponta, da aplicação à infraestrutura cloud.',
+          contributions: [
+            'Desenvolvi o frontend Angular e o backend Node.js / TypeScript, incluindo APIs e regras de negócio.',
+            'Implementei o processamento de relatórios, compromissos e follow-ups por e-mail em segundo plano com BullMQ e Redis.',
+            'Desenvolvi os microsserviços Investimentos Diretos e Indústrias Premium e suas integrações com o backend principal.',
+          ],
+          architecture: [
+            {
+              title: 'Frontend Angular',
+              description:
+                'A interface acessa os dados e as operações de negócio pelo backend principal.',
+            },
+            {
+              title: 'induxdata-backend',
+              description:
+                'As APIs Node.js coordenam regras de negócio, acesso a dados e integrações.',
+            },
+            {
+              title: 'Dados e tarefas em segundo plano',
+              description:
+                'Prisma e SQL Server dão suporte à persistência; BullMQ e Redis processam tarefas em segundo plano.',
+            },
+          ],
+          decisions: [
+            {
+              title: 'Entrada única para as integrações',
+              description:
+                'O frontend acessa os microsserviços de dados exclusivamente pelo backend principal, que coordena as consultas e disponibiliza os dados resultantes.',
+            },
+            {
+              title: 'Processamento em segundo plano',
+              description:
+                'Relatórios, compromissos e follow-ups por e-mail usam filas, separando essas tarefas do fluxo de requisições HTTP da aplicação.',
+            },
+            {
+              title: 'Enriquecimento de dados de empresas',
+              description:
+                'Os microsserviços cruzam bases corporativas internas com dados públicos da Receita Federal e importam o resultado para a base do usuário.',
+            },
+          ],
+          outcome:
+            'CRM com interface, regras de negócio, persistência e processamento em segundo plano, com serviços integrados para consultar projetos ativos e enriquecer cadastros de indústrias.',
+        },
+      },
+    },
   },
   {
     id: 'email',
@@ -117,6 +235,104 @@ export const featuredProjects: readonly Project[] = [
     },
     preview: 'email',
     source: 'https://github.com/HenriqueCTMM/disparador-email',
+    details: {
+      slug: 'email-campaign-manager',
+      content: {
+        en: {
+          summary:
+            'An internal campaign-management tool connecting a public Angular frontend to a private backend with email queues and delivery-event integrations.',
+          challenge:
+            'Organize contacts and email campaigns, connecting the management interface to background delivery and delivery-event notifications.',
+          role: 'Development of the Angular frontend and the backend for contacts, campaigns and email-delivery integrations.',
+          contributions: [
+            'Developed the Angular interface for organizing contacts and email campaigns.',
+            'Developed project-photon, with contact and campaign APIs and MongoDB persistence.',
+            'Integrated Bull and Redis queues with Amazon SES delivery and Amazon SNS notifications for delivery events.',
+          ],
+          architecture: [
+            {
+              title: 'Angular frontend',
+              description: 'The management interface organizes contacts and campaigns.',
+            },
+            {
+              title: 'project-photon',
+              description: 'Node.js APIs handle contacts and campaigns, with MongoDB persistence.',
+            },
+            {
+              title: 'Delivery and events',
+              description:
+                'Bull and Redis process delivery through Amazon SES; Amazon SNS provides delivery-event notifications.',
+            },
+          ],
+          decisions: [
+            {
+              title: 'Separate frontend and backend',
+              description:
+                'The public Angular frontend communicates with project-photon, which contains the APIs, persistence and email-service integrations.',
+            },
+            {
+              title: 'Queued email delivery',
+              description:
+                'Bull and Redis handle background delivery, separating campaign management from the work of sending emails.',
+            },
+            {
+              title: 'Delivery-event integration',
+              description:
+                'Amazon SES provides email delivery, while Amazon SNS notifications make delivery events available to the backend.',
+            },
+          ],
+          outcome:
+            'A tool combining contact and campaign management with queued email delivery and delivery-event notifications. The public frontend repository provides a code sample of the interface.',
+        },
+        'pt-br': {
+          summary:
+            'Ferramenta interna de campanhas que conecta um frontend Angular público a um backend privado com filas de envio e integrações de eventos de entrega.',
+          challenge:
+            'Organizar contatos e campanhas de e-mail, conectando a interface de gestão ao envio em segundo plano e às notificações de eventos de entrega.',
+          role: 'Desenvolvimento do frontend Angular e do backend de contatos, campanhas e integrações de envio de e-mail.',
+          contributions: [
+            'Desenvolvi a interface Angular para organizar contatos e campanhas de e-mail.',
+            'Desenvolvi o project-photon, com APIs de contatos e campanhas e persistência em MongoDB.',
+            'Integrei filas Bull e Redis ao envio pelo Amazon SES e às notificações do Amazon SNS sobre eventos de entrega.',
+          ],
+          architecture: [
+            {
+              title: 'Frontend Angular',
+              description: 'A interface de gestão organiza os contatos e as campanhas.',
+            },
+            {
+              title: 'project-photon',
+              description:
+                'As APIs Node.js atendem contatos e campanhas, com persistência em MongoDB.',
+            },
+            {
+              title: 'Envio e eventos',
+              description:
+                'Bull e Redis processam envios pelo Amazon SES; o Amazon SNS fornece notificações de eventos de entrega.',
+            },
+          ],
+          decisions: [
+            {
+              title: 'Frontend e backend separados',
+              description:
+                'O frontend Angular público se comunica com o project-photon, que concentra APIs, persistência e integrações com os serviços de e-mail.',
+            },
+            {
+              title: 'Envio de e-mails por filas',
+              description:
+                'Bull e Redis processam os envios em segundo plano, separando a gestão das campanhas do trabalho de enviar os e-mails.',
+            },
+            {
+              title: 'Integração de eventos de entrega',
+              description:
+                'O Amazon SES realiza os envios, enquanto as notificações do Amazon SNS disponibilizam os eventos de entrega ao backend.',
+            },
+          ],
+          outcome:
+            'Ferramenta que reúne gestão de contatos e campanhas, envio de e-mails por filas e notificações de eventos de entrega. O repositório público do frontend permite conhecer o código da interface.',
+        },
+      },
+    },
   },
   {
     id: 'reservae',
@@ -212,6 +428,10 @@ export const otherProjects: readonly Project[] = [
 ];
 
 export const allProjects: readonly Project[] = [...featuredProjects, ...otherProjects];
+
+export const detailedProjects = allProjects.filter(
+  (project): project is DetailedProject => !!project.details,
+);
 
 export const skillGroups = [
   {

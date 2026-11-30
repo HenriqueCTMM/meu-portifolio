@@ -89,6 +89,14 @@
                 <li>{{ technology }}</li>
               }
             </ul>
+            @if (project.details; as details) {
+              <a
+                class="text-link project-detail-link"
+                [routerLink]="projectPath(locale(), details.slug)"
+                [attr.aria-label]="text().projects.details + ': ' + project.name"
+                >{{ text().projects.details }}<app-icon name="arrow-right"
+              /></a>
+            }
             @if (project.backend; as backend) {
               <a
                 class="backend-link"
@@ -204,6 +212,14 @@
                 <li>{{ technology }}</li>
               }
             </ul>
+            @if (project.details; as details) {
+              <a
+                class="text-link project-detail-link"
+                [routerLink]="projectPath(locale(), details.slug)"
+                [attr.aria-label]="text().projects.details + ': ' + project.name"
+                >{{ text().projects.details }}<app-icon name="arrow-right"
+              /></a>
+            }
           </article>
         }
       </div>

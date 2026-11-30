@@ -20,6 +20,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       @case ('arrow-right') {
         <path d="M4 12h16m-6-6 6 6-6 6" />
       }
+      @case ('arrow-left') {
+        <path d="M20 12H4m6-6-6 6 6 6" />
+      }
       @case ('arrow-up') {
         <path d="M12 20V4m-6 6 6-6 6 6" />
       }

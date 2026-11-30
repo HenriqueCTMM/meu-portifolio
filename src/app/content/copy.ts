@@ -31,6 +31,7 @@ interface Copy {
     ownership: string;
     private: string;
     source: string;
+    details: string;
     preview: string;
     technologies: string;
     frontendTechnologies: string;
@@ -93,6 +94,19 @@ interface Copy {
     linkedin: string;
   };
   footer: { built: string; back: string };
+  projectDetails: {
+    eyebrow: string;
+    back: string;
+    role: string;
+    challenge: string;
+    contributions: string;
+    architecture: string;
+    flow: string;
+    decisions: string;
+    outcome: string;
+    next: string;
+    contact: string;
+  };
   seo: { title: string; description: string };
 }
 
@@ -139,6 +153,7 @@ export const copy: Localized<Copy> = {
       ownership: 'End-to-end development',
       private: 'Private professional code',
       source: 'Frontend source',
+      details: 'View details',
       preview: 'Illustrative interface',
       technologies: 'Technologies',
       frontendTechnologies: 'Frontend technologies',
@@ -214,6 +229,19 @@ export const copy: Localized<Copy> = {
       linkedin: 'Let’s talk on LinkedIn',
     },
     footer: { built: 'Built with Angular, Material & Tailwind CSS.', back: 'Back to top' },
+    projectDetails: {
+      eyebrow: 'Project case study',
+      back: 'Back to projects',
+      role: 'My role',
+      challenge: 'The challenge',
+      contributions: 'What I developed',
+      architecture: 'Architecture & technologies',
+      flow: 'Application architecture overview',
+      decisions: 'Technical decisions',
+      outcome: 'The solution delivered',
+      next: 'Explore the other case study',
+      contact: 'Talk about a project',
+    },
     seo: {
       title: 'Henrique Mamprim — Full-Stack Engineer | Cloud & DevOps',
       description:
@@ -262,6 +290,7 @@ export const copy: Localized<Copy> = {
       ownership: 'Desenvolvimento ponta a ponta',
       private: 'Código profissional privado',
       source: 'Código do frontend',
+      details: 'Ver detalhes',
       preview: 'Interface ilustrativa',
       technologies: 'Tecnologias',
       frontendTechnologies: 'Tecnologias do frontend',
@@ -337,6 +366,19 @@ export const copy: Localized<Copy> = {
       linkedin: 'Conversar no LinkedIn',
     },
     footer: { built: 'Feito com Angular, Material e Tailwind CSS.', back: 'Voltar ao topo' },
+    projectDetails: {
+      eyebrow: 'Estudo de caso',
+      back: 'Voltar aos projetos',
+      role: 'Minha participação',
+      challenge: 'O desafio',
+      contributions: 'O que desenvolvi',
+      architecture: 'Arquitetura e tecnologias',
+      flow: 'Visão geral da arquitetura da aplicação',
+      decisions: 'Decisões técnicas',
+      outcome: 'A solução entregue',
+      next: 'Conheça o outro estudo de caso',
+      contact: 'Conversar sobre um projeto',
+    },
     seo: {
       title: 'Henrique Mamprim — Full Stack | Cloud e DevOps',
       description:

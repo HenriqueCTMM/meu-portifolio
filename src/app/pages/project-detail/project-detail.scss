@@ -1,0 +1,220 @@
+:host {
+  display: block;
+}
+.case-study {
+  padding-top: 36px;
+  padding-bottom: 64px;
+}
+.case-back {
+  font-size: var(--text-small);
+  padding-block: 10px;
+  color: var(--muted);
+}
+.case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+  padding-block: 42px 64px;
+}
+h1 {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  margin: 18px 0 24px;
+  overflow-wrap: anywhere;
+}
+p {
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.8;
+}
+.case-summary {
+  max-width: 600px;
+}
+.case-role {
+  margin-block: 26px;
+  padding-left: 18px;
+  border-left: 2px solid var(--accent-deep);
+}
+.case-role .eyebrow {
+  display: block;
+  margin-bottom: 7px;
+}
+.case-role p {
+  color: var(--ink);
+}
+.case-preview {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+figcaption {
+  padding: 14px 18px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  border-top: 1px solid var(--line);
+}
+.case-section {
+  border-top: 1px solid var(--line);
+  padding-block: 44px;
+}
+.section-number,
+.step-number {
+  color: var(--muted);
+  font: var(--text-small) monospace;
+}
+h2 {
+  margin: 10px 0 26px;
+}
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.case-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 48px;
+  align-items: center;
+}
+.case-introduction h2 {
+  margin-bottom: 0;
+}
+.contribution-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.contribution-list li {
+  border-left: 1px solid var(--line-strong);
+  padding-left: 20px;
+}
+.contribution-list app-icon {
+  color: var(--accent-deep);
+  margin-bottom: 14px;
+}
+.architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0 0 32px;
+  list-style: none;
+}
+.architecture-flow li {
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent-deep);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.step-number {
+  display: block;
+  margin-bottom: 16px;
+}
+.technology-groups,
+.integration-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.case-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.case-stack li {
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface-alt);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.case-integrations {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  margin-top: 32px;
+}
+.integration-services {
+  margin-top: 24px;
+}
+.decision-list {
+  display: grid;
+  gap: 28px;
+  max-width: 800px;
+}
+.case-outcome p {
+  max-width: 800px;
+  margin-bottom: 28px;
+}
+.case-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.case-next .eyebrow {
+  margin-bottom: 10px;
+}
+.case-next .text-link,
+.case-hero .text-link {
+  padding-block: 8px;
+}
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 960px) {
+  .case-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .case-preview {
+    max-width: 560px;
+  }
+  .contribution-list,
+  .architecture-flow {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .case-study {
+    padding-top: 22px;
+    padding-bottom: 40px;
+  }
+  .case-hero {
+    padding-block: 28px 40px;
+  }
+  .case-section {
+    padding-block: 32px;
+  }
+  .case-introduction,
+  .technology-groups,
+  .integration-services {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .case-integrations {
+    padding: 22px;
+  }
+}

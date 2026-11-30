@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -35,14 +35,14 @@ import { Icon } from './icon';
         <div class="header-actions">
           <nav class="language-switch" [attr.aria-label]="text().controls.language">
             <a
-              [routerLink]="['/', 'en']"
+              [routerLink]="englishPath() ?? '/en'"
               lang="en"
               [attr.aria-current]="locale() === 'en' ? 'true' : null"
               >EN</a
             >
             <span aria-hidden="true">/</span>
             <a
-              [routerLink]="['/', 'pt-br']"
+              [routerLink]="portuguesePath() ?? '/pt-br'"
               lang="pt-BR"
               [attr.aria-current]="locale() === 'pt-br' ? 'true' : null"
               >PT</a
@@ -93,13 +93,19 @@ import { Icon } from './icon';
 export class Header {
   readonly profile = profile;
   readonly locale = input.required<Locale>();
+  readonly englishPath = input<string>();
+  readonly portuguesePath = input<string>();
+  readonly pagePath = input<string>();
   readonly text = computed(() => copy[this.locale()]);
   readonly theme = inject(Theme);
   private readonly document = inject(DOCUMENT);
+  private readonly location = inject(Location);
   readonly themeLabel = computed(() =>
     this.theme.current() === 'light' ? this.text().controls.dark : this.text().controls.light,
   );
-  readonly skipHref = computed(() => `${this.locale()}#main`);
+  readonly skipHref = computed(
+    () => `${this.location.prepareExternalUrl(this.pagePath() ?? '/' + this.locale())}#main`,
+  );
   skipToMain(event: Event): void {
     event.preventDefault();
     const main = this.document.getElementById('main');
