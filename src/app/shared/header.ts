@@ -34,15 +34,12 @@ import { Icon } from './icon';
         </nav>
         <div class="header-actions">
           <nav class="language-switch" [attr.aria-label]="text().controls.language">
-            <a
-              [routerLink]="englishPath() ?? '/en'"
-              lang="en"
-              [attr.aria-current]="locale() === 'en' ? 'true' : null"
+            <a routerLink="/en" lang="en" [attr.aria-current]="locale() === 'en' ? 'true' : null"
               >EN</a
             >
             <span aria-hidden="true">/</span>
             <a
-              [routerLink]="portuguesePath() ?? '/pt-br'"
+              routerLink="/pt-br"
               lang="pt-BR"
               [attr.aria-current]="locale() === 'pt-br' ? 'true' : null"
               >PT</a
@@ -62,8 +59,9 @@ import { Icon } from './icon';
             class="header-contact"
             [routerLink]="['/', locale()]"
             fragment="contact"
-            >{{ text().hero.secondary }} <app-icon name="arrow-up-right"
-          /></a>
+          >
+            {{ text().hero.secondary }}
+          </a>
           <button
             mat-icon-button
             class="mobile-menu"
@@ -93,9 +91,6 @@ import { Icon } from './icon';
 export class Header {
   readonly profile = profile;
   readonly locale = input.required<Locale>();
-  readonly englishPath = input<string>();
-  readonly portuguesePath = input<string>();
-  readonly pagePath = input<string>();
   readonly text = computed(() => copy[this.locale()]);
   readonly theme = inject(Theme);
   private readonly document = inject(DOCUMENT);
@@ -104,7 +99,7 @@ export class Header {
     this.theme.current() === 'light' ? this.text().controls.dark : this.text().controls.light,
   );
   readonly skipHref = computed(
-    () => `${this.location.prepareExternalUrl(this.pagePath() ?? '/' + this.locale())}#main`,
+    () => `${this.location.prepareExternalUrl(`/${this.locale()}`)}#main`,
   );
   skipToMain(event: Event): void {
     event.preventDefault();

@@ -70,12 +70,6 @@ h1 em {
   gap: 8px;
   white-space: nowrap;
 }
-.small-line {
-  width: 22px;
-  height: 1px;
-  background: var(--muted);
-  margin-right: 3px;
-}
 .note-separator {
   margin: 0 5px;
   color: var(--muted);
@@ -84,17 +78,11 @@ h1 em {
   padding-top: 3px;
 }
 .visual-caption {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  justify-content: space-between;
   color: var(--muted);
   font-size: var(--text-small);
   letter-spacing: 0.045em;
   padding: 14px 4px 0;
-}
-.visual-caption > span {
-  font-family: monospace;
+  text-align: end;
 }
 .toolkit {
   display: flex;
@@ -132,10 +120,6 @@ h1 em {
   border-radius: 1px;
   transform: rotate(45deg);
 }
-.toolkit-end {
-  font-size: 24px;
-  color: var(--muted);
-}
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -171,13 +155,6 @@ h1 em {
   border-radius: 4px;
   padding: 4px 6px;
   background: #fff;
-  color: #3d4937;
-}
-.project-number {
-  position: absolute;
-  right: 15px;
-  top: 13px;
-  font: var(--text-small) monospace;
   color: #3d4937;
 }
 .featured-content {
@@ -239,26 +216,17 @@ h1 em {
   background: var(--surface-alt);
   color: var(--ink);
 }
-.project-bottom {
+.project-bottom,
+.catalog-sources {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px 16px;
+}
+.project-bottom {
   border-top: 1px solid var(--line);
   padding: 17px 0;
   min-height: 55px;
-}
-.project-detail-link {
-  align-self: flex-start;
-  padding-block: 8px;
-  margin-bottom: 16px;
-  font-size: var(--text-body);
-  color: var(--ink);
-}
-.project-detail-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.catalog-card .project-detail-link {
-  margin-bottom: 0;
 }
 .project-bottom > span {
   display: flex;
@@ -267,22 +235,19 @@ h1 em {
   font-size: var(--text-small);
   color: var(--muted);
 }
-.project-bottom app-icon {
+.project-bottom > span app-icon,
+.project-source app-icon,
+.backend-visibility app-icon {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
 }
-.project-bottom a {
+.project-source {
   font-size: var(--text-small);
 }
 .backend-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: block;
   margin-bottom: 20px;
-}
-.backend-link > span {
-  min-width: 0;
 }
 .backend-link small {
   display: block;
@@ -294,21 +259,18 @@ h1 em {
   font-size: var(--text-body);
   font-weight: 600;
   overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .backend-link:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.backend-link app-icon {
-  width: 16px;
-  height: 16px;
+  text-decoration-thickness: 2px;
 }
 .backend-section {
   margin-top: 44px;
 }
 .backend-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 24px;
 }
@@ -317,11 +279,10 @@ h1 em {
   flex-direction: column;
   padding: 28px;
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--accent-deep);
+  // border-top: 3px solid var(--accent-deep);
   border-radius: 10px;
   background: var(--surface);
 }
-.backend-application,
 .backend-visibility {
   display: flex;
   align-items: center;
@@ -329,30 +290,17 @@ h1 em {
   font-size: var(--text-small);
   color: var(--muted);
 }
-.backend-application app-icon {
-  width: 18px;
-  height: 18px;
-  color: var(--accent-deep);
-}
 .backend-card h4 {
   font-size: 23px;
   font-weight: 600;
   letter-spacing: -0.035em;
-  margin-top: 14px;
   overflow-wrap: anywhere;
 }
-.backend-visibility app-icon {
-  width: 14px;
-  height: 14px;
+.backend-card > .project-source {
+  align-self: flex-start;
 }
 .catalog {
   margin-top: 66px;
-}
-.catalog-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
 }
 .catalog-heading h3 {
   font-size: 24px;
@@ -363,11 +311,6 @@ h1 em {
   font-size: var(--text-body);
   color: var(--muted);
   margin-top: 6px;
-}
-.catalog-count {
-  font: var(--text-small) monospace;
-  color: var(--muted);
-  white-space: nowrap;
 }
 .catalog-filters {
   margin: 26px 0 21px;
@@ -397,6 +340,9 @@ h1 em {
 .catalog-card .stack-list {
   margin-bottom: 0;
 }
+.catalog-sources {
+  margin-top: 16px;
+}
 .experience-section {
   background: var(--surface-alt);
   border-top: 1px solid var(--line);
@@ -404,8 +350,8 @@ h1 em {
 }
 .experience-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 95px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 68px;
 }
 .experience-intro > p:not(.eyebrow) {
   font-size: var(--text-body);
@@ -437,12 +383,13 @@ h1 em {
 }
 .timeline-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 13px;
 }
 .company-icon {
   width: 46px;
   height: 46px;
+  flex-shrink: 0;
   border: 1px solid var(--line-strong);
   border-radius: 9px;
   display: flex;
@@ -460,47 +407,44 @@ h1 em {
   font-weight: 600;
   letter-spacing: -0.04em;
 }
-.timeline-top p {
-  font: var(--text-small) monospace;
+.timeline-top p,
+.experience-period {
+  font-size: var(--text-small);
   color: var(--muted);
   margin-top: 4px;
 }
-.experience-arrow {
-  margin-left: auto;
-  font-size: 22px;
+.experience-role {
+  margin-top: 24px;
 }
-.experience-detail h4 {
-  font-size: var(--text-body);
+.experience-role + .experience-role {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 24px;
+}
+.experience-role h4 {
+  font-size: 20px;
   font-weight: 600;
-  margin: 25px 0 19px;
+  line-height: 1.35;
+}
+.experience-period {
+  font-family: monospace;
+}
+.experience-summary,
+.experience-bullets {
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+.experience-summary {
+  margin: 12px 0 8px;
 }
 .experience-bullets {
   display: grid;
-  gap: 17px;
+  gap: 4px;
+  list-style: disc;
+  padding-inline-start: 20px;
 }
-.experience-bullets li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--muted);
-  font-size: var(--text-body);
-  line-height: 1.75;
-}
-.experience-bullets app-icon {
-  width: 14px;
-  height: 14px;
-  margin-top: 4px;
+.experience-bullets li::marker {
   color: var(--accent-deep);
-}
-.ownership-note {
-  border-top: 1px solid var(--line);
-  margin-top: 25px;
-  padding-top: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--text-small);
-  color: var(--muted);
 }
 .skills-grid {
   display: grid;
@@ -515,10 +459,6 @@ h1 em {
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-}
-.skill-index {
-  font: var(--text-small) monospace;
-  color: var(--muted);
 }
 .skill-heading h3 {
   font-size: var(--text-body);
@@ -602,11 +542,6 @@ h1 em {
   max-width: 290px;
   margin-top: 7px;
 }
-.principle-index {
-  margin-left: auto;
-  color: var(--muted);
-  font: var(--text-small) monospace;
-}
 .contact-section {
   padding-bottom: 65px;
 }
@@ -614,7 +549,7 @@ h1 em {
   padding: 52px 56px;
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--accent-deep);
+  // border-top: 1px solid var(--accent-deep);
   border-radius: 15px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -654,7 +589,7 @@ h1 em {
   width: 18px;
   height: 18px;
 }
-.contact-row app-icon:last-child {
+.contact-row > span + app-icon {
   margin-left: auto;
   width: 16px;
   height: 16px;
@@ -745,9 +680,6 @@ h1 em {
   .toolkit-list > span {
     font-size: var(--text-small);
     gap: 6px;
-  }
-  .toolkit-end {
-    display: none;
   }
   .featured-grid {
     grid-template-columns: 1fr;
@@ -858,23 +790,14 @@ h1 em {
   .catalog-grid {
     grid-template-columns: 1fr;
   }
-  .catalog-heading {
-    align-items: flex-start;
-  }
   .catalog-heading h3 {
     font-size: 21px;
-  }
-  .catalog-count {
-    padding-top: 7px;
   }
   .contact-panel {
     padding: 28px 25px;
   }
   .contact-panel h2 {
     font-size: 40px;
-  }
-  .hero-note .small-line {
-    width: 12px;
   }
   .experience-detail {
     padding-left: 22px;

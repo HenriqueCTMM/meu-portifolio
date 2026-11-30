@@ -13,10 +13,11 @@ test('opens in English with real project links and no runtime errors', async ({
   await expect(page.locator('.featured-card[data-project="reservae"]')).toContainText(
     'A restaurant reservation project',
   );
-  await expect(page.getByRole('link', { name: 'Frontend source' })).toHaveAttribute(
-    'href',
-    'https://github.com/HenriqueCTMM/disparador-email',
-  );
+  await expect(
+    page
+      .locator('.featured-card[data-project="email"]')
+      .getByRole('link', { name: 'Frontend source' }),
+  ).toHaveAttribute('href', 'https://github.com/HenriqueCTMM/disparador-email');
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'cnpj-data-pipeline', exact: true })).toHaveCount(
     0,
@@ -74,8 +75,8 @@ test('filters the complete project catalogue', async ({ page }) => {
     const english = locale === 'en';
     await page.goto(`${locale}/`);
     await expect(page.locator('.catalog-card')).toHaveCount(10);
-    await expect(page.locator('.catalog-count')).toHaveText(
-      english ? '10 projects' : '10 projetos',
+    await expect(page.locator('.catalog > .catalog-heading')).not.toContainText(
+      /\b\d+\s+(?:projects?|projetos?)\b/i,
     );
     await expect(page.getByRole('heading', { name: /^(DoeFácil|Tic-Tac-Toe)$/ })).toHaveCount(0);
     const bvmi = page.locator('[data-project="bvmi"]');
@@ -90,7 +91,7 @@ test('filters the complete project catalogue', async ({ page }) => {
     const filters = [
       {
         label: english ? 'Web applications' : 'Aplicações web',
-        projects: ['InduXdata CRM', 'Email Campaign Manager', 'Reservaê', 'Roteirum'],
+        projects: ['InduXdata', 'Email Campaign Manager', 'Reservaê', 'Roteirum'],
       },
       {
         label: english ? 'Websites & CMS' : 'Sites e CMS',
@@ -102,7 +103,7 @@ test('filters the complete project catalogue', async ({ page }) => {
       },
       {
         label: english ? 'Data & automation' : 'Dados e automação',
-        projects: ['Market Analysis Tools', 'Licensing Data Crawler'],
+        projects: ['Futures Grid Analyzer', 'Licensing Data Crawler'],
       },
       {
         label: english ? 'Infrastructure' : 'Infraestrutura',
@@ -119,6 +120,25 @@ test('filters the complete project catalogue', async ({ page }) => {
       .getByRole('radio', { name: english ? 'All projects' : 'Todos os projetos', exact: true })
       .click();
     await expect(page.locator('.catalog-card')).toHaveCount(10);
+
+    const frontendSource = english ? 'Frontend source' : 'Código do frontend';
+    const viewOnGitHub = english ? 'View on GitHub' : 'Ver no GitHub';
+    for (const [projectId, label, repo] of [
+      ['email', frontendSource, 'HenriqueCTMM/disparador-email'],
+      [
+        'reservae',
+        english ? 'Current version on GitHub' : 'Versão atual no GitHub',
+        'HenriqueCTMM/reservae',
+      ],
+      ['market-tools', viewOnGitHub, 'HenriqueCTMM/Futures-Grid-Analyzer'],
+      ['roteirum', frontendSource, 'lucasrubo/Roteirum'],
+      ['zencode', viewOnGitHub, 'VictorHugoGutierrez/ZenCodeERP'],
+    ]) {
+      const link = page
+        .locator(`.catalog-card[data-project="${projectId}"]`)
+        .getByRole('link', { name: label, exact: true });
+      await expect(link).toHaveAttribute('href', `https://github.com/${repo}`);
+    }
   }
 });
 
@@ -128,13 +148,16 @@ test('provides keyboard skip navigation and working section links', async ({ pag
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
-  for (const [projectId, backendName] of [
-    ['induxdata', 'induxdata-backend'],
-    ['email', 'project-photon'],
+  for (const [projectId, projectName] of [
+    ['induxdata', 'InduXdata'],
+    ['email', 'Email Campaign Manager'],
+    ['reservae', 'Reservaê'],
   ]) {
-    await page.getByRole('link', { name: `Explore the backend ${backendName}` }).click();
+    await page.getByRole('link', { name: `Explore the backend ${projectName}` }).click();
     await expect(page).toHaveURL(new RegExp(`#backend-${projectId}$`));
-    await expect(page.getByRole('heading', { name: backendName, exact: true })).toBeInViewport();
+    await expect(
+      page.getByRole('heading', { name: `Backend for ${projectName}`, exact: true }),
+    ).toBeInViewport();
   }
   if (isMobile) {
     await page.getByRole('button', { name: 'Open navigation' }).click();

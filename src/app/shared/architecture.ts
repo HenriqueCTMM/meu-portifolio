@@ -9,8 +9,7 @@ import { Icon } from './icon';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: ` <div class="architecture" aria-hidden="true">
     <div class="diagram-heading">
-      <span><i></i>{{ text().label }}</span
-      ><span class="diagram-index">HM / 001</span>
+      <i></i><span>{{ text().label }}</span>
     </div>
     <div class="architecture-art">
       <span class="diagram-tag tag-top">&lt; / &gt;</span>
@@ -66,9 +65,7 @@ import { Icon } from './icon';
       <span><app-icon name="database" />{{ text().api }}</span>
       <span><app-icon name="cloud" />{{ text().cloud }}</span>
     </div>
-    <div class="diagram-bottom">
-      <span class="status-dot"></span>{{ text().footer }}<app-icon name="arrow-up-right" />
-    </div>
+    <div class="diagram-bottom"><span class="status-dot"></span>{{ text().footer }}</div>
   </div>`,
   styles: `
     :host {
@@ -85,18 +82,11 @@ import { Icon } from './icon';
     }
     .diagram-heading {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px 16px;
+      gap: 8px;
       font-size: var(--text-small);
       letter-spacing: 0.04em;
       text-transform: uppercase;
-    }
-    .diagram-heading > span:first-child {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
     .diagram-heading i,
     .status-dot {
@@ -105,10 +95,6 @@ import { Icon } from './icon';
       background: #bfef8a;
       display: inline-block;
       border-radius: 50%;
-    }
-    .diagram-index {
-      color: light-dark(#c2ceba, var(--muted));
-      font-family: monospace;
     }
     .architecture-art {
       position: relative;
@@ -163,11 +149,6 @@ import { Icon } from './icon';
       font: var(--text-small) / 1.6 var(--font-body);
       text-transform: uppercase;
       color: light-dark(#c6d9bc, #e4efdd);
-    }
-    .diagram-bottom app-icon {
-      margin-left: auto;
-      width: 15px;
-      height: 15px;
     }
     @media (max-width: 600px) {
       .architecture {

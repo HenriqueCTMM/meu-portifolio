@@ -155,10 +155,11 @@ h2 {
   align-items: center;
   gap: 8px;
   font-weight: 500;
-  transition: gap 0.2s;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .text-link:hover {
-  gap: 12px;
+  text-decoration-thickness: 2px;
 }
 .text-link app-icon {
   width: 16px;
@@ -289,12 +290,6 @@ h2 {
   --mat-button-outlined-outline-color: var(--line-strong);
   --mat-button-outlined-container-shape: 6px;
   margin-left: 3px;
-}
-.header-contact app-icon {
-  width: 13px;
-  height: 13px;
-  vertical-align: middle;
-  margin-left: 7px;
 }
 .mobile-menu {
   display: none !important;

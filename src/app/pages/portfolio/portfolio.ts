@@ -11,7 +11,8 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { copy } from '../../content/copy';
-import { Locale, profile, projectPath } from '../../content/profile';
+import { experience } from '../../content/experience';
+import { Locale, profile } from '../../content/profile';
 import {
   allProjects,
   featuredProjects,
@@ -48,10 +49,19 @@ export class Portfolio {
   readonly locale = input.required<Locale>();
   readonly text = computed(() => copy[this.locale()]);
   readonly profile = profile;
-  readonly projectPath = projectPath;
+  readonly experience = experience;
   readonly featured = featuredProjects;
-  readonly backends = featuredProjects.flatMap(({ id, name, backend }) =>
-    backend ? [{ projectId: id, projectName: name, ...backend }] : [],
+  readonly backends = featuredProjects.flatMap(({ id, name, backend, sources }) =>
+    backend
+      ? [
+          {
+            projectId: id,
+            projectName: name,
+            ...backend,
+            source: sources?.find(({ kind }) => kind === 'backendVersion'),
+          },
+        ]
+      : [],
   );
   readonly skills = skillGroups;
   readonly filter = signal<'all' | ProjectCategory>('all');

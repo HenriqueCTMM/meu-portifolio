@@ -2,13 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { copy } from '../content/copy';
-import { Locale, Localized, pageUrl, profile } from '../content/profile';
-
-interface PageMetadata {
-  title: string;
-  description: string;
-  paths: Localized<string>;
-}
+import { Locale, pageUrl, profile } from '../content/profile';
 
 @Injectable({ providedIn: 'root' })
 export class Seo {
@@ -16,14 +10,9 @@ export class Seo {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
 
-  update(locale: Locale, page?: PageMetadata): void {
-    const text = page ?? copy[locale].seo;
-    const { title, description } = text;
-    const localizedUrl = (language: Locale) =>
-      page
-        ? new URL(page.paths[language].replace(/^\//, '') + '/', profile.siteUrl).href
-        : pageUrl(language);
-    const canonical = localizedUrl(locale);
+  update(locale: Locale): void {
+    const { title, description } = copy[locale].seo;
+    const canonical = pageUrl(locale);
     this.document.documentElement.lang = locale === 'en' ? 'en' : 'pt-BR';
     this.title.setTitle(title);
     for (const [name, content] of Object.entries({
@@ -50,9 +39,9 @@ export class Seo {
       .querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
       .forEach((node) => node.remove());
     this.link({ rel: 'canonical', href: canonical });
-    this.link({ rel: 'alternate', hreflang: 'en', href: localizedUrl('en') });
-    this.link({ rel: 'alternate', hreflang: 'pt-BR', href: localizedUrl('pt-br') });
-    this.link({ rel: 'alternate', hreflang: 'x-default', href: localizedUrl('en') });
+    this.link({ rel: 'alternate', hreflang: 'en', href: pageUrl('en') });
+    this.link({ rel: 'alternate', hreflang: 'pt-BR', href: pageUrl('pt-br') });
+    this.link({ rel: 'alternate', hreflang: 'x-default', href: pageUrl('en') });
     let structuredData = this.document.getElementById('profile-schema');
     if (!structuredData) {
       structuredData = this.document.createElement('script');

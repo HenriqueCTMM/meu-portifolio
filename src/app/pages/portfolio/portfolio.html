@@ -13,22 +13,27 @@
       </h1>
       <p class="hero-intro">{{ text().hero.intro }}</p>
       <div class="hero-actions flex flex-wrap items-center gap-3">
-        <a mat-flat-button class="primary-button" [routerLink]="['/', locale()]" fragment="projects"
-          >{{ text().hero.primary }}<app-icon name="arrow-up-right"
-        /></a>
-        <a class="text-link" [routerLink]="['/', locale()]" fragment="contact"
-          >{{ text().hero.secondary }}<app-icon name="arrow-right"
-        /></a>
+        <a
+          mat-flat-button
+          class="primary-button"
+          [routerLink]="['/', locale()]"
+          fragment="projects"
+        >
+          {{ text().hero.primary }}
+        </a>
+        <a class="text-link" [routerLink]="['/', locale()]" fragment="contact">
+          {{ text().hero.secondary }}
+        </a>
       </div>
       <div class="hero-note">
-        <span class="small-line"></span>{{ text().hero.since
-        }}<span class="note-separator" aria-hidden="true">/</span>
+        <span>{{ text().hero.since }}</span>
+        <span class="note-separator" aria-hidden="true">/</span>
         <span class="hero-cloud"><app-icon name="cloud" />AWS & Azure</span>
       </div>
     </div>
     <div class="hero-visual">
       <app-architecture [locale]="locale()" />
-      <div class="visual-caption"><span>01 — 03</span>{{ text().hero.ownership }}</div>
+      <div class="visual-caption">{{ text().hero.ownership }}</div>
     </div>
   </section>
 
@@ -39,7 +44,6 @@
         <span><i aria-hidden="true"></i>{{ technology }}</span>
       }
     </div>
-    <span class="toolkit-end" aria-hidden="true">↙</span>
   </div>
 
   <section
@@ -55,14 +59,13 @@
       <p class="section-intro">{{ text().projects.intro }}</p>
     </div>
     <div class="featured-grid">
-      @for (project of featured; track project.id; let index = $index) {
+      @for (project of featured; track project.id) {
         <article class="featured-card" [attr.data-project]="project.id">
           <div class="project-art">
             @if (project.preview; as preview) {
               <app-project-preview [kind]="preview" />
             }
-            <span class="preview-label">{{ text().projects.preview }}</span
-            ><span class="project-number" aria-hidden="true">0{{ index + 1 }}</span>
+            <span class="preview-label">{{ text().projects.preview }}</span>
           </div>
           <div class="featured-content">
             <div class="project-heading">
@@ -77,46 +80,32 @@
               </span>
             </div>
             <p class="project-description">{{ project.description[locale()] }}</p>
-            <ul
-              class="stack-list"
-              [attr.aria-label]="
-                project.backend
-                  ? text().projects.frontendTechnologies
-                  : text().projects.technologies
-              "
-            >
+            <ul class="stack-list" [attr.aria-label]="text().projects.technologies">
               @for (technology of project.stack; track technology) {
                 <li>{{ technology }}</li>
               }
             </ul>
-            @if (project.details; as details) {
-              <a
-                class="text-link project-detail-link"
-                [routerLink]="projectPath(locale(), details.slug)"
-                [attr.aria-label]="text().projects.details + ': ' + project.name"
-                >{{ text().projects.details }}<app-icon name="arrow-right"
-              /></a>
-            }
-            @if (project.backend; as backend) {
+            @if (project.backend) {
               <a
                 class="backend-link"
                 [routerLink]="['/', locale()]"
                 [fragment]="'backend-' + project.id"
               >
-                <span>
-                  <small>{{ text().backends.link }}</small>
-                  <strong>{{ backend.name }}</strong>
-                </span>
-                <app-icon name="arrow-right" />
+                <small>{{ text().backends.link }}</small>
+                <strong>{{ project.name }}</strong>
               </a>
             }
-            @if (project.source || project.backend) {
+            @if (project.sources?.length || project.backend) {
               <div class="project-bottom">
-                @if (project.source; as source) {
-                  <a class="text-link" [href]="source" target="_blank" rel="noopener noreferrer"
-                    >{{ text().projects.source }}<app-icon name="arrow-up-right"
+                @for (source of project.sources; track source.url) {
+                  <a
+                    class="text-link project-source"
+                    [href]="source.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ text().projects.sources[source.kind] }}<app-icon name="arrow-up-right"
                   /></a>
-                } @else {
+                } @empty {
                   <span><app-icon name="lock" />{{ text().projects.private }}</span>
                 }
               </div>
@@ -128,40 +117,47 @@
 
     <section class="backend-section" aria-labelledby="backends-title">
       <div class="catalog-heading">
-        <div>
-          <h3 id="backends-title">{{ text().backends.title }}</h3>
-          <p>{{ text().backends.intro }}</p>
-        </div>
+        <h3 id="backends-title">{{ text().backends.title }}</h3>
+        <p>{{ text().backends.intro }}</p>
       </div>
       <div class="backend-grid">
         @for (backend of backends; track backend.projectId) {
           <article
             class="backend-card"
             [id]="'backend-' + backend.projectId"
-            [attr.data-backend]="backend.name"
-            [attr.aria-labelledby]="backend.projectId + '-backend-title'"
+            [attr.aria-labelledby]="'backend-title-' + backend.projectId"
           >
-            <p class="backend-application">
-              <app-icon name="database" />
+            <h4 [id]="'backend-title-' + backend.projectId">
               {{ text().backends.application }} {{ backend.projectName }}
-            </p>
-            <h4 [id]="backend.projectId + '-backend-title'">{{ backend.name }}</h4>
+            </h4>
             <p class="project-description">{{ backend.description[locale()] }}</p>
             <ul class="stack-list" [attr.aria-label]="text().backends.technologies">
               @for (technology of backend.stack; track technology) {
                 <li>{{ technology }}</li>
               }
             </ul>
-            <p class="backend-visibility"><app-icon name="lock" />{{ text().projects.private }}</p>
+            @if (backend.source; as source) {
+              <a
+                class="text-link project-source"
+                [href]="source.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                >{{ text().projects.sources[source.kind] }}<app-icon name="arrow-up-right"
+              /></a>
+            } @else {
+              <p class="backend-visibility">
+                <app-icon name="lock" />{{ text().projects.private }}
+              </p>
+            }
           </article>
         }
       </div>
       @for (backend of backends; track backend.projectId) {
         @if (backend.integrations; as integrations) {
           <app-backend-integrations
-            [backendName]="backend.name"
-            [content]="integrations"
-            [locale]="locale()"
+            [titleId]="backend.projectId + '-integrations-title'"
+            [title]="text().integrations.title"
+            [summary]="integrations[locale()]"
           />
         }
       }
@@ -169,14 +165,8 @@
 
     <div class="catalog" aria-labelledby="catalog-title">
       <div class="catalog-heading">
-        <div>
-          <h3 id="catalog-title">{{ text().catalog.title }}</h3>
-          <p>{{ text().catalog.intro }}</p>
-        </div>
-        <span class="catalog-count" aria-live="polite"
-          >{{ projects().length }}
-          {{ projects().length === 1 ? text().catalog.countSingular : text().catalog.count }}</span
-        >
+        <h3 id="catalog-title">{{ text().catalog.title }}</h3>
+        <p>{{ text().catalog.intro }}</p>
       </div>
       <mat-button-toggle-group
         class="catalog-filters"
@@ -212,13 +202,18 @@
                 <li>{{ technology }}</li>
               }
             </ul>
-            @if (project.details; as details) {
-              <a
-                class="text-link project-detail-link"
-                [routerLink]="projectPath(locale(), details.slug)"
-                [attr.aria-label]="text().projects.details + ': ' + project.name"
-                >{{ text().projects.details }}<app-icon name="arrow-right"
-              /></a>
+            @if (project.sources?.length) {
+              <div class="catalog-sources">
+                @for (source of project.sources; track source.url) {
+                  <a
+                    class="text-link project-source"
+                    [href]="source.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >{{ text().projects.sources[source.kind] }}<app-icon name="arrow-up-right"
+                  /></a>
+                }
+              </div>
             }
           </article>
         }
@@ -237,37 +232,36 @@
           <p class="eyebrow">{{ text().experience.eyebrow }}</p>
           <h2 id="experience-title" class="multiline">{{ text().experience.title }}</h2>
           <p>{{ text().experience.intro }}</p>
-          <a class="text-link" [routerLink]="['/', locale()]" fragment="contact"
-            >{{ text().hero.secondary }}<app-icon name="arrow-up-right"
-          /></a>
+          <a class="text-link" [routerLink]="['/', locale()]" fragment="contact">
+            {{ text().hero.secondary }}
+          </a>
         </div>
         <div class="experience-detail">
           <div class="timeline-top">
-            <span class="company-icon">C<span>.</span></span>
+            <span class="company-icon" aria-hidden="true">C<span>.</span></span>
             <div>
-              <h3>{{ profile.company }}</h3>
-              <p>{{ text().experience.dates }}</p>
+              <h3 lang="pt-BR">{{ experience.company }}</h3>
+              <p>{{ experience.workplace[locale()] }}</p>
             </div>
-            <span class="experience-arrow" aria-hidden="true">↗</span>
           </div>
-          <h4>{{ text().experience.role }}</h4>
-          <ul class="experience-bullets">
-            @for (bullet of text().experience.bullets; track bullet) {
-              <li>
-                <app-icon name="check" /><span>{{ bullet }}</span>
-              </li>
-            }
-          </ul>
-          <div class="ownership-note">
-            <span class="status-dot"></span>{{ text().experience.ownership }}
-          </div>
+          @for (role of experience.roles; track role.title) {
+            <article class="experience-role">
+              <h4 lang="en">{{ role.title }}</h4>
+              <p class="experience-period">{{ role.period[locale()] }}</p>
+              <p class="experience-summary">{{ role.summary[locale()] }}</p>
+              <ul class="experience-bullets">
+                @for (responsibility of role.responsibilities[locale()]; track responsibility) {
+                  <li>{{ responsibility }}</li>
+                }
+              </ul>
+            </article>
+          }
         </div>
       </div>
       <div class="skills-grid">
-        @for (group of skills; track group.id; let index = $index) {
+        @for (group of skills; track group.id) {
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-index">0{{ index + 1 }}</span>
               <h3>{{ text().experience[group.id] }}</h3>
               <app-icon
                 [name]="
@@ -300,7 +294,6 @@
           <h3>{{ text().about.application }}</h3>
           <p>{{ text().about.applicationText }}</p>
         </div>
-        <span class="principle-index">01</span>
       </div>
       <div class="principle">
         <span class="principle-icon"><app-icon name="cloud" /></span>
@@ -308,7 +301,6 @@
           <h3>{{ text().about.infrastructure }}</h3>
           <p>{{ text().about.infrastructureText }}</p>
         </div>
-        <span class="principle-index">02</span>
       </div>
       <div class="principle">
         <span class="principle-icon"><app-icon name="layers" /></span>
@@ -316,7 +308,6 @@
           <h3>{{ text().about.practical }}</h3>
           <p>{{ text().about.practicalText }}</p>
         </div>
-        <span class="principle-index">03</span>
       </div>
     </div>
   </section>
@@ -346,10 +337,9 @@
           <app-icon name="arrow-up-right" />
         </a>
         @if (profile.email; as email) {
-          <a class="contact-row" [href]="'mailto:' + email"
-            ><app-icon name="mail" /><span>{{ email }}</span
-            ><app-icon name="arrow-up-right"
-          /></a>
+          <a class="contact-row" [href]="'mailto:' + email">
+            <app-icon name="mail" /><span>{{ email }}</span>
+          </a>
         }
       </div>
     </div>

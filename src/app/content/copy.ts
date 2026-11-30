@@ -1,5 +1,5 @@
 import { Localized } from './profile';
-import type { ProjectCategory } from './projects';
+import type { ProjectCategory, ProjectSourceKind } from './projects';
 
 interface Copy {
   skip: string;
@@ -30,11 +30,9 @@ interface Copy {
     intro: string;
     ownership: string;
     private: string;
-    source: string;
-    details: string;
+    sources: Record<ProjectSourceKind, string>;
     preview: string;
     technologies: string;
-    frontendTechnologies: string;
     categories: Record<ProjectCategory, string>;
     crmSubtitle: string;
     emailSubtitle: string;
@@ -47,29 +45,17 @@ interface Copy {
     application: string;
     technologies: string;
   };
-  integrations: {
-    title: string;
-    flow: string;
-    frontend: string;
-    mainBackend: string;
-    services: string;
-  };
+  integrations: { title: string };
   catalog: {
     title: string;
     intro: string;
     filter: string;
     all: string;
-    countSingular: string;
-    count: string;
   };
   experience: {
     eyebrow: string;
     title: string;
     intro: string;
-    role: string;
-    dates: string;
-    bullets: string[];
-    ownership: string;
     frontend: string;
     backend: string;
     cloud: string;
@@ -94,19 +80,6 @@ interface Copy {
     linkedin: string;
   };
   footer: { built: string; back: string };
-  projectDetails: {
-    eyebrow: string;
-    back: string;
-    role: string;
-    challenge: string;
-    contributions: string;
-    architecture: string;
-    flow: string;
-    decisions: string;
-    outcome: string;
-    next: string;
-    contact: string;
-  };
   seo: { title: string; description: string };
 }
 
@@ -143,20 +116,22 @@ export const copy: Localized<Copy> = {
       app: 'Application',
       api: 'Backend & data',
       cloud: 'Cloud infrastructure',
-      footer: 'Design → Build → Operate',
+      footer: 'Design, build and operate',
     },
     projects: {
-      eyebrow: '01 / Selected work',
+      eyebrow: 'Selected work',
       title: 'Built for the real world.',
       intro:
         'Professional systems and hands-on projects. A few highlights of what I build, connect and operate.',
       ownership: 'End-to-end development',
       private: 'Private professional code',
-      source: 'Frontend source',
-      details: 'View details',
+      sources: {
+        project: 'View on GitHub',
+        frontend: 'Frontend source',
+        backendVersion: 'Current version on GitHub',
+      },
       preview: 'Illustrative interface',
       technologies: 'Technologies',
-      frontendTechnologies: 'Frontend technologies',
       categories: {
         web: 'Web applications',
         cms: 'Websites & CMS',
@@ -177,38 +152,24 @@ export const copy: Localized<Copy> = {
     },
     integrations: {
       title: 'Data integrations',
-      flow: 'Communication flow between the frontend, main backend and microservices',
-      frontend: 'Frontend',
-      mainBackend: 'Main backend',
-      services: 'Microservices',
     },
     catalog: {
       title: 'All projects.',
       intro: 'Explore by solution type, with the technologies behind each project.',
       filter: 'Filter projects by solution type',
       all: 'All projects',
-      countSingular: 'project',
-      count: 'projects',
     },
     experience: {
-      eyebrow: '02 / Experience',
+      eyebrow: 'Experience',
       title: 'One engineer.\nThe whole picture.',
       intro:
         'I take responsibility beyond a single layer: understanding the business, developing the solution and keeping the infrastructure running.',
-      role: 'Full-Stack Developer · Cloud & DevOps',
-      dates: 'Aug 2017 — Present',
-      bullets: [
-        'Full ownership of a business CRM, its Angular frontend and Node.js / TypeScript backend.',
-        'Modernization of legacy Delphi software and development of internal business tools.',
-        'Creation and administration of AWS and Azure infrastructure, including EC2, RDS, SES and SNS integrations.',
-      ],
-      ownership: 'Sole developer · Application to infrastructure',
       frontend: 'Frontend engineering',
       backend: 'Backend & data',
       cloud: 'Cloud & DevOps',
     },
     about: {
-      eyebrow: '03 / How I work',
+      eyebrow: 'How I work',
       title: 'Software is more\nthan the code.',
       paragraph:
         'I’m a full-stack developer with a practical approach to business software. My experience spans interfaces, APIs, databases and the cloud environments that bring them together.',
@@ -221,7 +182,7 @@ export const copy: Localized<Copy> = {
         'Technology choices grounded in the problem and the people using the software.',
     },
     contact: {
-      eyebrow: '04 / What’s next',
+      eyebrow: 'What’s next',
       title: 'Let’s build\nsomething useful.',
       text: 'Looking for a full-stack engineer who can connect the application and the infrastructure? Let’s talk.',
       github: 'Explore GitHub',
@@ -229,19 +190,6 @@ export const copy: Localized<Copy> = {
       linkedin: 'Let’s talk on LinkedIn',
     },
     footer: { built: 'Built with Angular, Material & Tailwind CSS.', back: 'Back to top' },
-    projectDetails: {
-      eyebrow: 'Project case study',
-      back: 'Back to projects',
-      role: 'My role',
-      challenge: 'The challenge',
-      contributions: 'What I developed',
-      architecture: 'Architecture & technologies',
-      flow: 'Application architecture overview',
-      decisions: 'Technical decisions',
-      outcome: 'The solution delivered',
-      next: 'Explore the other case study',
-      contact: 'Talk about a project',
-    },
     seo: {
       title: 'Henrique Mamprim — Full-Stack Engineer | Cloud & DevOps',
       description:
@@ -280,20 +228,22 @@ export const copy: Localized<Copy> = {
       app: 'Aplicação',
       api: 'Backend e dados',
       cloud: 'Infraestrutura cloud',
-      footer: 'Planejar → Construir → Operar',
+      footer: 'Planejar, construir e operar',
     },
     projects: {
-      eyebrow: '01 / Projetos em destaque',
+      eyebrow: 'Projetos em destaque',
       title: 'Feito para o mundo real.',
       intro:
         'Sistemas profissionais e projetos práticos. Um pouco do que desenvolvo, conecto e opero.',
       ownership: 'Desenvolvimento ponta a ponta',
       private: 'Código profissional privado',
-      source: 'Código do frontend',
-      details: 'Ver detalhes',
+      sources: {
+        project: 'Ver no GitHub',
+        frontend: 'Código do frontend',
+        backendVersion: 'Versão atual no GitHub',
+      },
       preview: 'Interface ilustrativa',
       technologies: 'Tecnologias',
-      frontendTechnologies: 'Tecnologias do frontend',
       categories: {
         web: 'Aplicações web',
         cms: 'Sites e CMS',
@@ -314,38 +264,24 @@ export const copy: Localized<Copy> = {
     },
     integrations: {
       title: 'Integrações de dados',
-      flow: 'Fluxo de comunicação entre frontend, backend principal e microsserviços',
-      frontend: 'Frontend',
-      mainBackend: 'Backend principal',
-      services: 'Microsserviços',
     },
     catalog: {
       title: 'Todos os projetos.',
       intro: 'Explore por tipo de solução e conheça as tecnologias de cada projeto.',
       filter: 'Filtrar projetos por tipo de solução',
       all: 'Todos os projetos',
-      countSingular: 'projeto',
-      count: 'projetos',
     },
     experience: {
-      eyebrow: '02 / Experiência',
+      eyebrow: 'Experiência',
       title: 'Um desenvolvedor.\nUma visão completa.',
       intro:
         'Minha responsabilidade vai além de uma camada: entender o negócio, desenvolver a solução e manter a infraestrutura funcionando.',
-      role: 'Desenvolvedor Full Stack · Cloud e DevOps',
-      dates: 'Ago 2017 — Atual',
-      bullets: [
-        'Responsabilidade integral por um CRM empresarial, seu frontend Angular e backend Node.js / TypeScript.',
-        'Modernização de sistemas legados em Delphi e desenvolvimento de ferramentas internas.',
-        'Criação e administração de infraestrutura AWS e Azure, incluindo EC2, RDS e integrações com SES e SNS.',
-      ],
-      ownership: 'Desenvolvedor único · Da aplicação à infraestrutura',
       frontend: 'Engenharia de frontend',
       backend: 'Backend e dados',
       cloud: 'Cloud e DevOps',
     },
     about: {
-      eyebrow: '03 / Como trabalho',
+      eyebrow: 'Como trabalho',
       title: 'Software vai além\ndo código.',
       paragraph:
         'Sou desenvolvedor full stack com uma abordagem prática para sistemas de negócio. Minha experiência conecta interfaces, APIs, bancos de dados e os ambientes cloud que fazem tudo funcionar.',
@@ -358,7 +294,7 @@ export const copy: Localized<Copy> = {
         'Escolhas técnicas orientadas pelo contexto e pelas pessoas que usam o sistema.',
     },
     contact: {
-      eyebrow: '04 / Próximos passos',
+      eyebrow: 'Próximos passos',
       title: 'Vamos construir\nalgo útil.',
       text: 'Buscando um desenvolvedor full stack que conecta aplicação e infraestrutura? Vamos conversar.',
       github: 'Explore o GitHub',
@@ -366,19 +302,6 @@ export const copy: Localized<Copy> = {
       linkedin: 'Conversar no LinkedIn',
     },
     footer: { built: 'Feito com Angular, Material e Tailwind CSS.', back: 'Voltar ao topo' },
-    projectDetails: {
-      eyebrow: 'Estudo de caso',
-      back: 'Voltar aos projetos',
-      role: 'Minha participação',
-      challenge: 'O desafio',
-      contributions: 'O que desenvolvi',
-      architecture: 'Arquitetura e tecnologias',
-      flow: 'Visão geral da arquitetura da aplicação',
-      decisions: 'Decisões técnicas',
-      outcome: 'A solução entregue',
-      next: 'Conheça o outro estudo de caso',
-      contact: 'Conversar sobre um projeto',
-    },
     seo: {
       title: 'Henrique Mamprim — Full Stack | Cloud e DevOps',
       description:

@@ -20,16 +20,10 @@ export const profile = {
   githubLabel: github.hostname + github.pathname,
   email: null as string | null,
   linkedin: 'https://www.linkedin.com/in/henrique-mamprim-220610247/',
-  company: 'CityCorp',
-  startDate: '2017-08',
   siteUrl: `${deploymentUrl.replace(/\/+$/, '')}/`,
   technologies: ['Angular', 'TypeScript', 'Node.js', 'AWS', 'Azure'],
 };
 
 export function pageUrl(locale: Locale): string {
   return new URL(`${locale}/`, profile.siteUrl).href;
-}
-
-export function projectPath(locale: Locale, slug: string): string {
-  return `/${locale}/${locale === 'en' ? 'projects' : 'projetos'}/${slug}`;
 }

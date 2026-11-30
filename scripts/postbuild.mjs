@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { normalizeSiteUrl } from './site.mjs';
@@ -6,11 +6,7 @@ import { normalizeSiteUrl } from './site.mjs';
 const config = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
 const site = normalizeSiteUrl(process.env['SITE_URL'] || config.url);
 const output = new URL('../dist/henrique-portfolio/browser/', import.meta.url);
-const urls = (await readdir(output, { recursive: true }))
-  .map((path) => path.replaceAll('\\', '/'))
-  .filter((path) => /^(en|pt-br)\/(?:.*\/)?index\.html$/.test(path))
-  .map((path) => path.replace(/index\.html$/, ''))
-  .sort();
+const urls = ['en/', 'pt-br/'];
 const escapeXml = (value) =>
   value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 

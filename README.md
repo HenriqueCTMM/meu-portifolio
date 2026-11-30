@@ -27,26 +27,17 @@ Angular 21 LTS foi escolhido por ser compatível com o Node.js 24.11 presente no
 
 O LinkedIn é o canal principal de contato, com GitHub como link complementar. O e-mail só aparece se `profile.email` receber um endereço real; não há placeholders de contato nem formulário de envio.
 
-Os três destaques são InduXdata CRM, Email Campaign Manager e Reservaê. As prévias são **interfaces ilustrativas**, criadas para o portfólio; não são capturas dos sistemas internos. O código profissional e os dados reais não fazem parte deste repositório. O laboratório SearXNG descreve uma configuração do projeto de terceiros, com atribuição explícita. O pipeline CNPJ não integra a seleção autoral.
+Os três destaques são InduXdata, Email Campaign Manager e Reservaê. As prévias são **interfaces ilustrativas**, criadas para o portfólio; não são capturas dos sistemas internos. O código profissional e os dados reais não fazem parte deste repositório. O laboratório SearXNG descreve uma configuração do projeto de terceiros, com atribuição explícita. O pipeline CNPJ não integra a seleção autoral.
 
 Projetos com frontend/backend e diferentes versões foram agrupados por produto. Artefatos de scans, diretórios vazios, arquivos ZIP não examinados e documentos de planejamento não são apresentados como aplicações entregues.
 
 O catálogo **Todos os projetos** reúne os dez projetos, incluindo os três destaques, e permite filtrar a lista completa por tipo de solução: **aplicações web**, **sites e CMS**, **aplicações desktop**, **dados e automação** e **infraestrutura**. Nos cards, o título aparece primeiro, a categoria é representada por um ícone com nome acessível traduzido e as tecnologias aparecem como chips diretamente no card. CityCorp e BVMI ficam em sites e CMS, com seus temas WordPress próprios; o BVMI também inclui o desenvolvimento de um plugin de sitemap de notícias.
 
-Os destaques profissionais também apresentam seus backends na área **Backend e APIs**: `induxdata-backend` (InduXdata CRM) e `project-photon` (Email Campaign Manager). Cada um tem descrição e stack próprias, com acesso direto a partir do card da aplicação. Em `projects.ts`, o campo opcional `backend` mantém esse vínculo; nesses projetos, `stack` descreve o frontend e `backend.stack` descreve o backend. Ambos os backends são identificados como código profissional privado.
+Os destaques apresentam seus backends na área **Backend e APIs**, acessível a partir de cada card. Em `projects.ts`, o campo opcional `backend` guarda a descrição e as tecnologias dessa área. Os backends do InduXdata e do Email Campaign Manager têm código profissional privado. O card do Reservaê apresenta a versão original com Firebase; a área de backend mostra a versão atual com API própria em Express e MySQL.
 
-O campo opcional `backend.integrations` descreve os microsserviços **Investimentos Diretos** e **Indústrias Premium**, vinculados ao `induxdata-backend`. A área **Integrações de dados** explica suas funções, a autoria dos serviços e integrações, e o fluxo frontend → backend principal → microsserviços. Os nomes dos serviços são preservados nos dois idiomas, com descrições traduzidas.
+O campo `sources` contém os links públicos dos cards: os frontends do Email Campaign Manager e do Roteirum, a versão atual do Reservaê e os repositórios do Futures Grid Analyzer e do ZenCodeERP.
 
-### Páginas de detalhes em avaliação
-
-InduXdata CRM e Email Campaign Manager têm estudos de caso bilíngues, acessíveis por **Ver detalhes** nos destaques e no catálogo:
-
-- `/pt-br/projetos/induxdata/` e `/en/projects/induxdata/`.
-- `/pt-br/projetos/email-campaign-manager/` e `/en/projects/email-campaign-manager/`.
-
-As páginas apresentam desafio, participação, arquitetura, tecnologias, decisões técnicas e solução entregue. As interfaces permanecem ilustrativas; o conteúdo utiliza as informações já descritas no portfólio, sem métricas de impacto estimadas. A troca de idioma preserva o projeto, o tema é compartilhado e os links permitem voltar aos projetos, acessar o outro estudo de caso e chegar ao contato.
-
-O campo opcional `Project.details` em `src/app/content/projects.ts` concentra o slug e o conteúdo traduzido. Apenas projetos com esse campo recebem links e rotas de detalhes. As quatro páginas são pré-renderizadas, possuem metadados próprios e entram automaticamente no sitemap a partir do HTML produzido pelo build.
+O InduXdata é voltado ao mercado industrial brasileiro. O campo opcional `backend.integrations` contém o resumo bilíngue sobre suas integrações para consulta e enriquecimento de dados empresariais.
 
 ## Build e prévia
 

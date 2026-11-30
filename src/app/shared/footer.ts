@@ -19,7 +19,7 @@ import { Icon } from './icon';
       © {{ year }} {{ profile.name }} <span class="footer-divider">/</span>
       {{ text().footer.built }}
     </p>
-    <a class="back-top" [routerLink]="pagePath() ?? '/' + locale()" fragment="top"
+    <a class="back-top" [routerLink]="['/', locale()]" fragment="top"
       >{{ text().footer.back }} <app-icon name="arrow-up"
     /></a>
   </footer>`,
@@ -27,7 +27,6 @@ import { Icon } from './icon';
 export class Footer {
   readonly profile = profile;
   readonly locale = input.required<Locale>();
-  readonly pagePath = input<string>();
   readonly text = computed(() => copy[this.locale()]);
   readonly year = new Date().getFullYear();
 }

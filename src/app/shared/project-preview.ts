@@ -52,7 +52,7 @@ import { PreviewKind } from '../content/projects';
       @case ('email') {
         <div class="mock-window email-window">
           <div class="mock-toolbar">
-            <span class="email-mark">↗</span>
+            <span class="email-mark">✉</span>
             <div class="mock-heading"></div>
             <i class="mock-avatar">H</i>
           </div>
@@ -89,7 +89,7 @@ import { PreviewKind } from '../content/projects';
             ><i><b></b></i><i><b></b></i><i><b></b></i>
           </div>
           <div class="reservation-line"></div>
-          <div class="reservation-action"><span></span>↗</div>
+          <div class="reservation-action"><span></span></div>
         </div>
         <span class="reservation-spark spark-one">✳</span
         ><span class="reservation-spark spark-two">✳</span>
@@ -447,14 +447,12 @@ import { PreviewKind } from '../content/projects';
       border-radius: 2px;
     }
     .reservation-action {
-      padding: 7px 10px;
+      min-height: 36px;
+      padding-inline: 10px;
       background: #4b6340;
-      color: #fff;
       border-radius: 4px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: var(--text-small);
     }
     .reservation-action span {
       width: 60px;
