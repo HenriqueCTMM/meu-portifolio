@@ -12,7 +12,6 @@ interface Copy {
   };
   controls: { language: string; dark: string; light: string };
   hero: {
-    eyebrow: string;
     lineOne: string;
     lineTwo: string;
     accent: string;
@@ -99,7 +98,6 @@ export const copy: Localized<Copy> = {
       light: 'Switch to light theme',
     },
     hero: {
-      eyebrow: 'Full-stack software engineer · Cloud & DevOps',
       lineOne: 'From the first',
       lineTwo: 'line of code',
       accent: 'to the cloud.',
@@ -211,7 +209,6 @@ export const copy: Localized<Copy> = {
       light: 'Ativar tema claro',
     },
     hero: {
-      eyebrow: 'Desenvolvedor full stack · Cloud e DevOps',
       lineOne: 'Da primeira',
       lineTwo: 'linha de código',
       accent: 'até a nuvem.',
